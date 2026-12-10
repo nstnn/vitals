@@ -1,0 +1,416 @@
+[
+  {
+    "cpu": {
+      "idlePercent": 55,
+      "logicalCores": 10,
+      "systemPercent": 13.5,
+      "userPercent": 31.5
+    },
+    "date": "2026-12-09T14:50:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "System Settings",
+        "cpuPercent": 1,
+        "executablePath": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+        "footprintBytes": 188743680,
+        "parentPID": 1,
+        "pid": 2000,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "StorageManagementService",
+        "cpuPercent": 44,
+        "executablePath": "/System/Library/PrivateFrameworks/StorageManagement.framework/Versions/A/Resources/StorageManagementService",
+        "parentPID": 1,
+        "pid": 2010,
+        "residentBytes": 94371840,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "ApplicationsStorageExtension",
+        "cpuPercent": 30,
+        "executablePath": "/System/Library/ExtensionKit/Extensions/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension",
+        "footprintBytes": 73400320,
+        "parentPID": 1,
+        "pid": 2011,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 52,
+      "logicalCores": 10,
+      "systemPercent": 14.4,
+      "userPercent": 33.6
+    },
+    "date": "2026-12-09T14:55:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "System Settings",
+        "cpuPercent": 1,
+        "executablePath": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+        "footprintBytes": 188743680,
+        "parentPID": 1,
+        "pid": 2000,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "StorageManagementService",
+        "cpuPercent": 47,
+        "executablePath": "/System/Library/PrivateFrameworks/StorageManagement.framework/Versions/A/Resources/StorageManagementService",
+        "parentPID": 1,
+        "pid": 2010,
+        "residentBytes": 94371840,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "ApplicationsStorageExtension",
+        "cpuPercent": 33,
+        "executablePath": "/System/Library/ExtensionKit/Extensions/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension",
+        "footprintBytes": 73400320,
+        "parentPID": 1,
+        "pid": 2011,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 53,
+      "logicalCores": 10,
+      "systemPercent": 14.1,
+      "userPercent": 32.9
+    },
+    "date": "2026-12-09T15:00:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "System Settings",
+        "cpuPercent": 1,
+        "executablePath": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+        "footprintBytes": 188743680,
+        "parentPID": 1,
+        "pid": 2000,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "StorageManagementService",
+        "cpuPercent": 45,
+        "executablePath": "/System/Library/PrivateFrameworks/StorageManagement.framework/Versions/A/Resources/StorageManagementService",
+        "parentPID": 1,
+        "pid": 2010,
+        "residentBytes": 94371840,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "ApplicationsStorageExtension",
+        "cpuPercent": 32,
+        "executablePath": "/System/Library/ExtensionKit/Extensions/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension",
+        "footprintBytes": 73400320,
+        "parentPID": 1,
+        "pid": 2011,
+        "startTime": "2026-12-09T10:00:00Z",
+        "userID": 501
+      }
+    ],
+    "thermal": "nominal"
+  }
+]

@@ -2,10 +2,11 @@ import Darwin
 import Foundation
 import VitalsCore
 
-// Debug tool: prints a snapshot as JSON, or reports which per-process values are readable.
+// Debug tool: prints a snapshot as JSON, reports which per-process values are readable, lists the
+// process groups, or diagnoses the Mac.
 
 let usage = """
-    Usage: vitals-dump [--interval <seconds>] [--details] [--access] [--groups]
+    Usage: vitals-dump [--interval <seconds>] [--details] [--access] [--groups] [--diagnose]
 
     Takes two snapshots <interval> seconds apart (default 1) and prints the second as JSON.
 
@@ -14,6 +15,8 @@ let usage = """
       --access    Instead of JSON, report which values could be read, by process owner.
       --groups    Instead of JSON, list the process groups the classifier finds.
                   With --details, also list each group's processes.
+      --diagnose  Instead of JSON, print the findings for the two snapshots. Rules that need
+                  minutes of history (idle sessions, Spotlight, Storage) cannot match here.
 
     Snapshots hold real command lines and paths. Keep them in the Git-ignored dumps/ folder.
     """
@@ -22,6 +25,7 @@ var interval = 1.0
 var details = false
 var access = false
 var groups = false
+var diagnose = false
 var arguments = CommandLine.arguments.dropFirst()
 while let argument = arguments.popFirst() {
     switch argument {
@@ -34,6 +38,7 @@ while let argument = arguments.popFirst() {
     case "--details": details = true
     case "--access": access = true
     case "--groups": groups = true
+    case "--diagnose": diagnose = true
     case "--help", "-h":
         print(usage)
         exit(0)
@@ -53,18 +58,20 @@ if access {
         readsCommandLine: { $0.userID == currentUser },
         readsListeningPorts: { $0.userID == currentUser }
     )
-} else if groups {
+} else if groups || diagnose {
     options = .classifying()
 } else {
     options = Sampler.Options()
 }
 
 let sampler = Sampler(options: options)
-_ = await sampler.sample()
+let first = await sampler.sample()
 try await Task.sleep(for: .seconds(interval))
 let snapshot = await sampler.sample()
 
-if access {
+if diagnose {
+    print(diagnosisReport([first, snapshot]))
+} else if access {
     print(accessReport(snapshot.processes))
 } else if groups {
     print(groupReport(Classifier.classify(snapshot), snapshot: snapshot, listsMembers: details))
@@ -143,5 +150,23 @@ func groupReport(_ classification: Classification, snapshot: Snapshot, listsMemb
         }
     }
     lines += ["", "+ = lower bound: some members only expose resident memory."]
+    return lines.joined(separator: "\n")
+}
+
+func diagnosisReport(_ snapshots: [Snapshot]) -> String {
+    let window = DiagnosisWindow(snapshots)
+    let diagnosis = Diagnostician.diagnose(window)
+    var lines = ["Level: \(diagnosis.level.rawValue)"]
+    for finding in diagnosis.findings {
+        var details: [String] = []
+        let names = finding.groupIDs.map { id in
+            window.classification?.group(id: id).map { "\($0.kind.rawValue) \($0.name) (pid \($0.rootPID))" } ?? id
+        }
+        if !names.isEmpty { details.append(names.joined(separator: ", ")) }
+        if let bytes = finding.bytes { details.append(Int64(clamping: bytes).formatted(.byteCount(style: .memory))) }
+        if let cpu = finding.cpuPercent { details.append(String(format: "CPU %.0f%%", cpu)) }
+        if let port = finding.port { details.append(":\(port)") }
+        lines.append("- \(finding.level.rawValue) \(finding.kind.rawValue): " + details.joined(separator: " · "))
+    }
     return lines.joined(separator: "\n")
 }

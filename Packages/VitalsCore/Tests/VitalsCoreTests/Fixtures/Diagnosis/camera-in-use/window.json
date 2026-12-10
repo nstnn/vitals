@@ -1,0 +1,278 @@
+[
+  {
+    "cpu": {
+      "idlePercent": 72,
+      "logicalCores": 10,
+      "systemPercent": 8.4,
+      "userPercent": 19.6
+    },
+    "date": "2026-12-09T14:59:57Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "appleh13camerad",
+        "cpuPercent": 4,
+        "executablePath": "/usr/libexec/appleh13camerad",
+        "parentPID": 1,
+        "pid": 6000,
+        "residentBytes": 31457280,
+        "startTime": "2026-12-09T14:35:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Google Chrome",
+        "cpuPercent": 6,
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "footprintBytes": 524288000,
+        "parentPID": 1,
+        "pid": 6100,
+        "startTime": "2026-12-09T13:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Google Chrome H",
+        "cpuPercent": 38,
+        "executablePath": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/142.0.0.0/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "footprintBytes": 734003200,
+        "parentPID": 6100,
+        "pid": 6101,
+        "startTime": "2026-12-09T14:35:00Z",
+        "userID": 501
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 71,
+      "logicalCores": 10,
+      "systemPercent": 8.7,
+      "userPercent": 20.3
+    },
+    "date": "2026-12-09T15:00:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "appleh13camerad",
+        "cpuPercent": 4,
+        "executablePath": "/usr/libexec/appleh13camerad",
+        "parentPID": 1,
+        "pid": 6000,
+        "residentBytes": 31457280,
+        "startTime": "2026-12-09T14:35:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Google Chrome",
+        "cpuPercent": 6,
+        "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "footprintBytes": 524288000,
+        "parentPID": 1,
+        "pid": 6100,
+        "startTime": "2026-12-09T13:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Google Chrome H",
+        "cpuPercent": 38,
+        "executablePath": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/142.0.0.0/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "footprintBytes": 734003200,
+        "parentPID": 6100,
+        "pid": 6101,
+        "startTime": "2026-12-09T14:35:00Z",
+        "userID": 501
+      }
+    ],
+    "thermal": "nominal"
+  }
+]

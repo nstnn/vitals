@@ -1,0 +1,18 @@
+{
+  "findings": [
+    {
+      "kind": "bloatedDevServer",
+      "port": 3030,
+      "rootPIDs": [
+        5000
+      ]
+    },
+    {
+      "kind": "spotlightIndexing",
+      "rootPIDs": [
+        363
+      ]
+    }
+  ],
+  "level": "warning"
+}

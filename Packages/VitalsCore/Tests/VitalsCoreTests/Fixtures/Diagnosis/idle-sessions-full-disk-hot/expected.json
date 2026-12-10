@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "count": 3,
+      "kind": "idleSessions",
+      "rootPIDs": [
+        8021,
+        8011,
+        8001
+      ]
+    },
+    {
+      "kind": "diskAlmostFull"
+    },
+    {
+      "kind": "thermalThrottling"
+    }
+  ],
+  "level": "warning"
+}

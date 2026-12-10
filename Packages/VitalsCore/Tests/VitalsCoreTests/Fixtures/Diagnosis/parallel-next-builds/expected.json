@@ -1,0 +1,32 @@
+{
+  "findings": [
+    {
+      "count": 3,
+      "kind": "memoryExhausted",
+      "rootPIDs": [
+        3011,
+        3021,
+        3031
+      ]
+    },
+    {
+      "count": 3,
+      "kind": "cpuOverloaded",
+      "rootPIDs": [
+        3011,
+        3021,
+        3031
+      ]
+    },
+    {
+      "count": 3,
+      "kind": "parallelNextBuilds",
+      "rootPIDs": [
+        3011,
+        3021,
+        3031
+      ]
+    }
+  ],
+  "level": "critical"
+}

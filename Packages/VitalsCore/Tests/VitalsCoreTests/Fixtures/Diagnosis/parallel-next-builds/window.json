@@ -1,0 +1,788 @@
+[
+  {
+    "cpu": {
+      "idlePercent": 1.5,
+      "logicalCores": 10,
+      "systemPercent": 29.5,
+      "userPercent": 68.9
+    },
+    "date": "2026-12-09T14:59:20Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 13958643712,
+      "pressure": "warning",
+      "swap": {
+        "totalBytes": 18683107737,
+        "usedBytes": 17394617548
+      },
+      "swapOuts": 900000,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3010,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 240.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 5234491392,
+        "listeningPorts": [],
+        "parentPID": 3010,
+        "pid": 3011,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/shop/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 80.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1744830464,
+        "listeningPorts": [],
+        "parentPID": 3011,
+        "pid": 3012,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3020,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 187.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 3865470566,
+        "listeningPorts": [],
+        "parentPID": 3020,
+        "pid": 3021,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/admin/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 62.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1288490188,
+        "listeningPorts": [],
+        "parentPID": 3021,
+        "pid": 3022,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3030,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 90.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 644245094,
+        "listeningPorts": [],
+        "parentPID": 3030,
+        "pid": 3031,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/docs/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 30.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 214748364,
+        "listeningPorts": [],
+        "parentPID": 3031,
+        "pid": 3032,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 0.4,
+      "logicalCores": 10,
+      "systemPercent": 29.9,
+      "userPercent": 69.7
+    },
+    "date": "2026-12-09T14:59:40Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 13958643712,
+      "pressure": "warning",
+      "swap": {
+        "totalBytes": 18683107737,
+        "usedBytes": 17716740096
+      },
+      "swapOuts": 960000,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3010,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 240.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 5234491392,
+        "listeningPorts": [],
+        "parentPID": 3010,
+        "pid": 3011,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/shop/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 80.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1744830464,
+        "listeningPorts": [],
+        "parentPID": 3011,
+        "pid": 3012,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3020,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 187.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 3865470566,
+        "listeningPorts": [],
+        "parentPID": 3020,
+        "pid": 3021,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/admin/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 62.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1288490188,
+        "listeningPorts": [],
+        "parentPID": 3021,
+        "pid": 3022,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3030,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 90.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 644245094,
+        "listeningPorts": [],
+        "parentPID": 3030,
+        "pid": 3031,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/docs/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 30.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 214748364,
+        "listeningPorts": [],
+        "parentPID": 3031,
+        "pid": 3032,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 0.0,
+      "logicalCores": 10,
+      "systemPercent": 30.0,
+      "userPercent": 70.0
+    },
+    "date": "2026-12-09T15:00:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 13958643712,
+      "pressure": "warning",
+      "swap": {
+        "totalBytes": 18683107737,
+        "usedBytes": 17931488460
+      },
+      "swapOuts": 1020000,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3010,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 240.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 5234491392,
+        "listeningPorts": [],
+        "parentPID": 3010,
+        "pid": 3011,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/shop/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 80.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1744830464,
+        "listeningPorts": [],
+        "parentPID": 3011,
+        "pid": 3012,
+        "startTime": "2026-12-09T14:54:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/shop"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3020,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 187.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 3865470566,
+        "listeningPorts": [],
+        "parentPID": 3020,
+        "pid": 3021,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/admin/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 62.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 1288490188,
+        "listeningPorts": [],
+        "parentPID": 3021,
+        "pid": 3022,
+        "startTime": "2026-12-09T14:55:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/admin"
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 3030,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "next-build",
+          "",
+          ""
+        ],
+        "command": "node",
+        "cpuPercent": 90.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 644245094,
+        "listeningPorts": [],
+        "parentPID": 3030,
+        "pid": 3031,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      },
+      {
+        "arguments": [
+          "/opt/homebrew/bin/node",
+          "/Users/dev/Code/docs/node_modules/next/dist/compiled/jest-worker/processChild.js"
+        ],
+        "command": "node",
+        "cpuPercent": 30.0,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 214748364,
+        "listeningPorts": [],
+        "parentPID": 3031,
+        "pid": 3032,
+        "startTime": "2026-12-09T14:58:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/docs"
+      }
+    ],
+    "thermal": "nominal"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "kind": "cameraInUse",
+      "rootPIDs": [
+        6000
+      ]
+    }
+  ],
+  "level": "warning"
+}

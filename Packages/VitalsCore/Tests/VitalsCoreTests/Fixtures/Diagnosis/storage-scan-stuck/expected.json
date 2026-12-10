@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "kind": "storageScan",
+      "rootPIDs": [
+        2010
+      ]
+    }
+  ],
+  "level": "warning"
+}

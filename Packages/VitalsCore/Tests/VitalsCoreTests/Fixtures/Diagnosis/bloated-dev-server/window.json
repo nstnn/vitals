@@ -1,0 +1,710 @@
+[
+  {
+    "cpu": {
+      "idlePercent": 40,
+      "logicalCores": 10,
+      "systemPercent": 18.0,
+      "userPercent": 42.0
+    },
+    "date": "2026-12-09T14:55:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 12,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "mds_stores",
+        "cpuPercent": 35,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+        "parentPID": 1,
+        "pid": 534,
+        "residentBytes": 157286400,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 89
+      },
+      {
+        "command": "mdworker_shared",
+        "cpuPercent": 6,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+        "footprintBytes": 41943040,
+        "parentPID": 1,
+        "pid": 600,
+        "startTime": "2026-12-09T14:40:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "exec",
+          "next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.1,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 5000,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "node",
+          "/Users/dev/Code/blog/node_modules/.bin/next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 209715200,
+        "listeningPorts": [],
+        "parentPID": 5000,
+        "pid": 5001,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "next-server (v16.0.0)"
+        ],
+        "command": "node",
+        "cpuPercent": 4,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 6764573491,
+        "listeningPorts": [
+          3030
+        ],
+        "parentPID": 5001,
+        "pid": 5002,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 5100,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 5100,
+        "pid": 5101,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "java",
+          "-classpath",
+          "/opt/homebrew/Cellar/maven/3.9.11/libexec/boot/plexus-classworlds-2.9.0.jar",
+          "org.codehaus.classworlds.Launcher",
+          "test"
+        ],
+        "command": "java",
+        "cpuPercent": 60,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 943718400,
+        "parentPID": 5101,
+        "pid": 5102,
+        "startTime": "2026-12-09T14:56:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      },
+      {
+        "arguments": [
+          "java",
+          "-jar",
+          "/Users/dev/Code/api/target/surefire/surefirebooter-1.jar"
+        ],
+        "command": "java",
+        "cpuPercent": 140,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 1503238553,
+        "parentPID": 5102,
+        "pid": 5103,
+        "startTime": "2026-12-09T14:57:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 38,
+      "logicalCores": 10,
+      "systemPercent": 18.6,
+      "userPercent": 43.4
+    },
+    "date": "2026-12-09T14:57:30Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 12,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "mds_stores",
+        "cpuPercent": 38,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+        "parentPID": 1,
+        "pid": 534,
+        "residentBytes": 157286400,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 89
+      },
+      {
+        "command": "mdworker_shared",
+        "cpuPercent": 6,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+        "footprintBytes": 41943040,
+        "parentPID": 1,
+        "pid": 600,
+        "startTime": "2026-12-09T14:40:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "exec",
+          "next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.1,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 5000,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "node",
+          "/Users/dev/Code/blog/node_modules/.bin/next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 209715200,
+        "listeningPorts": [],
+        "parentPID": 5000,
+        "pid": 5001,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "next-server (v16.0.0)"
+        ],
+        "command": "node",
+        "cpuPercent": 4,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 6764573491,
+        "listeningPorts": [
+          3030
+        ],
+        "parentPID": 5001,
+        "pid": 5002,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 5100,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 5100,
+        "pid": 5101,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "java",
+          "-classpath",
+          "/opt/homebrew/Cellar/maven/3.9.11/libexec/boot/plexus-classworlds-2.9.0.jar",
+          "org.codehaus.classworlds.Launcher",
+          "test"
+        ],
+        "command": "java",
+        "cpuPercent": 60,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 943718400,
+        "parentPID": 5101,
+        "pid": 5102,
+        "startTime": "2026-12-09T14:56:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      },
+      {
+        "arguments": [
+          "java",
+          "-jar",
+          "/Users/dev/Code/api/target/surefire/surefirebooter-1.jar"
+        ],
+        "command": "java",
+        "cpuPercent": 140,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 1503238553,
+        "parentPID": 5102,
+        "pid": 5103,
+        "startTime": "2026-12-09T14:57:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      }
+    ],
+    "thermal": "nominal"
+  },
+  {
+    "cpu": {
+      "idlePercent": 41,
+      "logicalCores": 10,
+      "systemPercent": 17.7,
+      "userPercent": 41.3
+    },
+    "date": "2026-12-09T15:00:00Z",
+    "disk": {
+      "availableBytes": 214748364800,
+      "totalBytes": 530428461056
+    },
+    "memory": {
+      "anonymousBytes": 6442450944,
+      "pressure": "normal",
+      "swapOuts": 0,
+      "totalBytes": 17179869184,
+      "wiredBytes": 2147483648
+    },
+    "processes": [
+      {
+        "command": "kernel_task",
+        "parentPID": 0,
+        "pid": 0,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "launchd",
+        "cpuPercent": 0.3,
+        "executablePath": "/sbin/launchd",
+        "parentPID": 0,
+        "pid": 1,
+        "residentBytes": 20971520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "WindowServer",
+        "cpuPercent": 8,
+        "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "parentPID": 1,
+        "pid": 407,
+        "residentBytes": 209715200,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 88
+      },
+      {
+        "command": "loginwindow",
+        "cpuPercent": 0.1,
+        "executablePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "footprintBytes": 62914560,
+        "parentPID": 1,
+        "pid": 500,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Finder",
+        "cpuPercent": 0.2,
+        "executablePath": "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
+        "footprintBytes": 157286400,
+        "parentPID": 1,
+        "pid": 520,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "Terminal",
+        "cpuPercent": 0.5,
+        "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "footprintBytes": 125829120,
+        "parentPID": 1,
+        "pid": 700,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 701,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 701,
+        "pid": 702,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "command": "mds",
+        "cpuPercent": 12,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+        "parentPID": 1,
+        "pid": 363,
+        "residentBytes": 83886080,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "mds_stores",
+        "cpuPercent": 32,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+        "parentPID": 1,
+        "pid": 534,
+        "residentBytes": 157286400,
+        "startTime": "2026-12-08T09:00:00Z",
+        "userID": 89
+      },
+      {
+        "command": "mdworker_shared",
+        "cpuPercent": 6,
+        "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+        "footprintBytes": 41943040,
+        "parentPID": 1,
+        "pid": 600,
+        "startTime": "2026-12-09T14:40:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "npm",
+          "exec",
+          "next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.1,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 62914560,
+        "listeningPorts": [],
+        "parentPID": 702,
+        "pid": 5000,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "node",
+          "/Users/dev/Code/blog/node_modules/.bin/next",
+          "dev",
+          "--port",
+          "3030"
+        ],
+        "command": "node",
+        "cpuPercent": 0.5,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 209715200,
+        "listeningPorts": [],
+        "parentPID": 5000,
+        "pid": 5001,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "arguments": [
+          "next-server (v16.0.0)"
+        ],
+        "command": "node",
+        "cpuPercent": 4,
+        "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+        "footprintBytes": 6764573491,
+        "listeningPorts": [
+          3030
+        ],
+        "parentPID": 5001,
+        "pid": 5002,
+        "startTime": "2026-12-09T11:38:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/blog"
+      },
+      {
+        "command": "login",
+        "executablePath": "/usr/bin/login",
+        "parentPID": 700,
+        "pid": 5100,
+        "residentBytes": 2097152,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 0
+      },
+      {
+        "command": "zsh",
+        "executablePath": "/bin/zsh",
+        "footprintBytes": 3145728,
+        "parentPID": 5100,
+        "pid": 5101,
+        "startTime": "2026-12-09T08:00:00Z",
+        "userID": 501
+      },
+      {
+        "arguments": [
+          "java",
+          "-classpath",
+          "/opt/homebrew/Cellar/maven/3.9.11/libexec/boot/plexus-classworlds-2.9.0.jar",
+          "org.codehaus.classworlds.Launcher",
+          "test"
+        ],
+        "command": "java",
+        "cpuPercent": 60,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 943718400,
+        "parentPID": 5101,
+        "pid": 5102,
+        "startTime": "2026-12-09T14:56:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      },
+      {
+        "arguments": [
+          "java",
+          "-jar",
+          "/Users/dev/Code/api/target/surefire/surefirebooter-1.jar"
+        ],
+        "command": "java",
+        "cpuPercent": 140,
+        "executablePath": "/opt/homebrew/Cellar/openjdk/25/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "footprintBytes": 1503238553,
+        "parentPID": 5102,
+        "pid": 5103,
+        "startTime": "2026-12-09T14:57:00Z",
+        "userID": 501,
+        "workingDirectory": "/Users/dev/Code/api"
+      }
+    ],
+    "thermal": "nominal"
+  }
+]
