@@ -17,6 +17,8 @@ public final class Monitor {
     public private(set) var diagnosis = Diagnosis(date: .distantPast, findings: [])
     /// What the popover shows; `nil` until the first sample.
     public private(set) var overview: Overview?
+    /// Stop and Quit actions the user confirmed, and how they went.
+    public let actions: ActionRunner
     /// Set while someone looks at the data, such as while the popover is open: the process list
     /// is then scanned every `interval`, so the list stays current.
     @ObservationIgnored public var isWatched = false
@@ -47,13 +49,18 @@ public final class Monitor {
         self.sampler = Sampler(options: options)
         self.window = DiagnosisWindow(duration: thresholds.longestDuration + 60)
         self.hysteresis = Hysteresis(thresholds)
+        self.actions = ActionRunner()
+        // Scan again at once, so a stopped group leaves the list.
+        actions.onFinish = { [weak self] in self?.refresh() }
     }
 
     /// A monitor that shows a recorded window, such as a diagnosis fixture, instead of this Mac.
-    /// It diagnoses the whole window at once, without hysteresis, and never samples.
+    /// It diagnoses the whole window at once, without hysteresis, and never samples. Actions are
+    /// off: the recording's pids and apps are not this Mac's.
     public convenience init(replaying snapshots: [Snapshot], thresholds: Thresholds = .default) {
         self.init(thresholds: thresholds)
         isReplay = true
+        actions.isEnabled = false
         for snapshot in snapshots { window.append(snapshot) }
         guard let snapshot = window.latest, let classification = window.classification else { return }
         publish(snapshot, classification, Diagnostician.diagnose(window, thresholds: thresholds))
@@ -119,6 +126,7 @@ public final class Monitor {
         self.classification = classification
         self.diagnosis = diagnosis
         overview = Overview(snapshot: snapshot, classification: classification, diagnosis: diagnosis)
+        actions.keepOnly(Set(classification.groups.map(\.id)))
     }
 
     private func observeSystemEvents() {

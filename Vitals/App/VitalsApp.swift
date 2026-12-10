@@ -6,12 +6,15 @@ import VitalsCore
 @main
 struct VitalsApp: App {
     @State private var monitor: Monitor
+    @State private var notifier: Notifier
+    @State private var loginItem = LoginItem()
 
     init() {
         // Sample from launch, not from the first popover open, so data is ready when it opens.
         let monitor = Self.makeMonitor()
         monitor.start()
         _monitor = State(initialValue: monitor)
+        _notifier = State(initialValue: Notifier(monitor: monitor))
         #if DEBUG
         Self.openPopoverIfRequested()
         #endif
@@ -19,7 +22,7 @@ struct VitalsApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            PopoverView(monitor: monitor)
+            PopoverView(monitor: monitor, loginItem: loginItem)
         } label: {
             StatusIcon(level: monitor.overview?.level)
         }
@@ -48,18 +51,8 @@ struct VitalsApp: App {
         guard UserDefaults.standard.bool(forKey: "VitalsOpenPopover") else { return }
         Task {
             try? await Task.sleep(for: .seconds(1.5))
-            if let button = NSApp.windows.lazy.compactMap({ statusButton(in: $0.contentView) }).first {
-                button.performClick(nil)
-            } else {
-                print("Vitals found no status item to open.")
-            }
+            StatusItem.openPopover()
         }
-    }
-
-    private static func statusButton(in view: NSView?) -> NSStatusBarButton? {
-        guard let view else { return nil }
-        if let button = view as? NSStatusBarButton { return button }
-        return view.subviews.lazy.compactMap { statusButton(in: $0) }.first
     }
     #endif
 }

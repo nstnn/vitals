@@ -25,7 +25,8 @@ public struct Overview: Sendable, Hashable {
     /// Groups that use at least this much CPU are listed whatever their memory; 100 is one core.
     public static let busyCPUPercent: Double = 25
 
-    public init(snapshot: Snapshot, classification: Classification, diagnosis: Diagnosis) {
+    /// `context` decides which groups offer an action; see ``ActionPolicy``.
+    public init(snapshot: Snapshot, classification: Classification, diagnosis: Diagnosis, context: ActionContext = .current) {
         date = snapshot.date
         self.diagnosis = diagnosis
         let kinds = Set(diagnosis.findings.map(\.kind))
@@ -39,7 +40,8 @@ public struct Overview: Sendable, Hashable {
             findingGroups[id] = classification.group(id: id)
         }
         self.findingGroups = findingGroups
-        resourceUsers = Self.resourceUsers(snapshot: snapshot, classification: classification, findings: diagnosis.findings)
+        resourceUsers = Self.resourceUsers(
+            snapshot: snapshot, classification: classification, findings: diagnosis.findings, context: context)
     }
 
     public var level: Level { diagnosis.level }
@@ -80,7 +82,9 @@ public struct Overview: Sendable, Hashable {
 
     // MARK: - Resource users
 
-    static func resourceUsers(snapshot: Snapshot, classification: Classification, findings: [Finding]) -> [ResourceUser] {
+    static func resourceUsers(
+        snapshot: Snapshot, classification: Classification, findings: [Finding], context: ActionContext
+    ) -> [ResourceUser] {
         var flagged: [ProcessGroup] = []
         var seen: Set<String> = []
         for id in findings.flatMap(\.groupIDs) where !seen.contains(id) {
@@ -102,6 +106,7 @@ public struct Overview: Sendable, Hashable {
         return listed.map { group in
             ResourceUser(
                 group: group,
+                action: processes[group.rootPID].flatMap { ActionPolicy.action(for: group, root: $0, context: context) },
                 findings: findings.filter { $0.groupIDs.contains(group.id) },
                 processes: group.pids
                     .compactMap { processes[$0] }
@@ -128,6 +133,8 @@ public struct Meter: Sendable, Hashable {
 /// A group in the popover's list.
 public struct ResourceUser: Sendable, Hashable, Identifiable {
     public var group: ProcessGroup
+    /// What the row offers to do; `nil` for groups Vitals must leave alone.
+    public var action: GroupAction?
     /// The shown findings that name this group, most severe first.
     public var findings: [Finding]
     /// The group's processes that the snapshot holds, largest memory first.
@@ -139,12 +146,14 @@ public struct ResourceUser: Sendable, Hashable, Identifiable {
 
     public init(
         group: ProcessGroup,
+        action: GroupAction? = nil,
         findings: [Finding] = [],
         processes: [ProcessSample] = [],
         owningSession: ProcessGroup? = nil,
         uptime: TimeInterval = 0
     ) {
         self.group = group
+        self.action = action
         self.findings = findings
         self.processes = processes
         self.owningSession = owningSession

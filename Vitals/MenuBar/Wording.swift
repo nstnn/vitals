@@ -226,6 +226,118 @@ enum Wording {
         ports.isEmpty ? nil : ports.map { ":\($0)" }.joined(separator: ", ")
     }
 
+    // MARK: - Actions
+
+    /// The row's button.
+    static func button(_ action: GroupAction) -> String {
+        switch action {
+        case .stop: String(localized: "Stop", comment: "Button on a row: stop the group's processes. Asks first.")
+        case .quit: String(localized: "Quit", comment: "Button in the footer that quits Vitals, and on a row that quits the app after a confirmation.")
+        }
+    }
+
+    /// The button that confirms an action, or a forced one.
+    static func confirmButton(_ action: GroupAction, force: Bool) -> String {
+        switch (action, force) {
+        case (.stop, false): button(.stop)
+        case (.quit, false): button(.quit)
+        case (.stop, true): String(localized: "Force Stop", comment: "Button: end processes at once (SIGKILL).")
+        case (.quit, true): String(localized: "Force Quit", comment: "Button: end an app at once, losing unsaved changes.")
+        }
+    }
+
+    /// The question before an action.
+    static func confirmTitle(_ action: GroupAction, _ user: ResourceUser) -> String {
+        let name = title(user.group)
+        return switch action {
+        case .stop: String(localized: "Stop \(name)?", comment: "Confirmation title. The group, such as: Next.js build · shop.")
+        case .quit: String(localized: "Quit \(name)?", comment: "Confirmation title. The app's name.")
+        }
+    }
+
+    /// What the action does, named with the group's process count and memory.
+    static func confirmMessage(_ action: GroupAction, _ user: ResourceUser) -> String {
+        let group = user.group
+        let freed = group.memoryIsLowerBound
+            ? String(localized: "at least \(Format.memory(group.memoryBytes))",
+                     comment: "Memory an action frees, when macOS hides part of it. Example: at least 1.2 GB.")
+            : String(localized: "about \(Format.memory(group.memoryBytes))",
+                     comment: "Memory an action frees. Example: about 4.8 GB.")
+        switch action {
+        case .quit:
+            return String(localized: "Asks the app to quit, freeing \(freed). It may ask you to save changes first.",
+                          comment: "Confirmation before quitting an app. The memory freed, such as: about 3.2 GB.")
+        case .stop:
+            var sentences = [
+                String(localized: "Asks \(group.processCount) processes to exit.",
+                       comment: "Confirmation before stopping a group: its process count."),
+                String(localized: "That frees \(freed). Unsaved work is lost.",
+                       comment: "Confirmation before stopping a group. The memory freed, such as: about 4.8 GB."),
+            ]
+            if group.kind == .claudeSession {
+                sentences.append(String(localized: "Builds and dev servers it started keep running.",
+                                        comment: "Confirmation before stopping a Claude Code session."))
+            }
+            return sentences.joined(separator: " ")
+        }
+    }
+
+    /// The question before a forced action, after the normal one left processes running.
+    static func forceTitle(_ action: GroupAction, _ user: ResourceUser, survivors: Int) -> String {
+        switch action {
+        case .stop: String(localized: "Force stop \(survivors) processes?",
+                           comment: "Confirmation title before ending processes at once. How many still run.")
+        case .quit: String(localized: "Force quit \(title(user.group))?",
+                           comment: "Confirmation title before ending an app at once. The app's name.")
+        }
+    }
+
+    static func forceMessage(_ action: GroupAction) -> String {
+        switch action {
+        case .stop: String(localized: "They end at once, without a chance to save or clean up.",
+                           comment: "Confirmation before a forced stop.")
+        case .quit: String(localized: "It ends at once. Unsaved changes are lost.",
+                           comment: "Confirmation before a forced quit.")
+        }
+    }
+
+    /// An action's progress or outcome, shown on its row.
+    static func status(_ state: ActionState, _ user: ResourceUser) -> String {
+        let name = title(user.group)
+        switch (state.action, state.outcome) {
+        case (.stop, nil):
+            return state.force
+                ? String(localized: "Force stopping…", comment: "Status while processes are ended at once.")
+                : String(localized: "Stopping…", comment: "Status while Vitals waits up to 5 seconds for processes to exit.")
+        case (.quit, nil):
+            return state.force
+                ? String(localized: "Force quitting…", comment: "Status while an app is ended at once.")
+                : String(localized: "Quitting…", comment: "Status while Vitals waits up to 5 seconds for an app to quit.")
+        case (.stop, .done):
+            return String(localized: "Stopped", comment: "Status: every process of the group exited.")
+        case (.quit, .done):
+            return String(localized: "\(name) quit", comment: "Status: the app quit. The app's name.")
+        case (.stop, .stillRunning(let pids)):
+            return state.force
+                ? String(localized: "\(pids.count) processes did not stop", comment: "Status after a forced stop. How many still run.")
+                : String(localized: "\(pids.count) processes are still running", comment: "Status 5 seconds after a stop. How many still run.")
+        case (.quit, .stillRunning):
+            return state.force
+                ? String(localized: "\(name) did not quit", comment: "Status after a forced quit. The app's name.")
+                : String(localized: "\(name) has not quit. It may be waiting for you to save changes.",
+                         comment: "Status 5 seconds after asking an app to quit. The app's name.")
+        case (_, .notRunning):
+            return String(localized: "It was no longer running", comment: "Status: the group had exited before the action.")
+        case (.stop, .refused):
+            return String(localized: "macOS did not let Vitals stop it", comment: "Status: the stop signal was refused.")
+        case (.quit, .refused):
+            return String(localized: "macOS did not let Vitals quit it", comment: "Status: the quit request was refused.")
+        case (_, .disabled):
+            return String(localized: "Actions are off while Vitals shows a recording",
+                          comment: "Status in Debug builds that replay a recorded window instead of this Mac.")
+        }
+    }
+
     // MARK: - System services
 
     static func serviceName(_ service: SystemService) -> String {

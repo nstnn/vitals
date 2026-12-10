@@ -47,6 +47,9 @@ public struct Thresholds: Codable, Sendable, Hashable {
     /// …and be missing from this many before it goes away, so the icon does not flicker.
     public var scansToFall: Int = 3
 
+    /// After a notification that the Mac turned red, the next one waits at least this long.
+    public var alertInterval: TimeInterval = 15 * 60
+
     public init() {}
 
     public static let `default` = Thresholds()

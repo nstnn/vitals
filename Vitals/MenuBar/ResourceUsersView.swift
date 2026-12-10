@@ -2,18 +2,26 @@ import AppKit
 import SwiftUI
 import VitalsCore
 
-/// The groups worth a look. A row expands to explain the group and list its processes.
+/// The groups worth a look. A row expands to explain the group and list its processes, and
+/// offers Stop or Quit where Vitals may act.
 struct ResourceUsersView: View {
     let users: [ResourceUser]
+    let actions: ActionRunner
     @Binding var expanded: Set<String>
+    @Binding var pending: PendingAction?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             SectionHeader(title: "Using resources")
             ForEach(users) { user in
-                ResourceUserRow(user: user, isExpanded: Binding(
-                    get: { expanded.contains(user.id) },
-                    set: { if $0 { expanded.insert(user.id) } else { expanded.remove(user.id) } }))
+                ResourceUserRow(
+                    user: user,
+                    actions: actions,
+                    isExpanded: Binding(
+                        get: { expanded.contains(user.id) },
+                        set: { if $0 { expanded.insert(user.id) } else { expanded.remove(user.id) } }),
+                    pending: $pending)
+                .id(user.id)
             }
         }
     }
@@ -21,25 +29,61 @@ struct ResourceUsersView: View {
 
 struct ResourceUserRow: View {
     let user: ResourceUser
+    let actions: ActionRunner
     @Binding var isExpanded: Bool
+    @Binding var pending: PendingAction?
 
     var body: some View {
+        let showsPanel = ActionPanel.isVisible(for: user, actions: actions, pending: pending)
         VStack(alignment: .leading, spacing: 6) {
-            Button {
-                withAnimation(.snappy(duration: 0.2)) { isExpanded.toggle() }
-            } label: {
-                summary
+            HStack(spacing: 8) {
+                Button {
+                    withAnimation(.snappy(duration: 0.2)) { isExpanded.toggle() }
+                } label: {
+                    summary
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(isExpanded ? Text("Hides the processes") : Text("Shows the processes"))
+                ZStack(alignment: .trailing) {
+                    // Every row reserves the widest button, so memory figures line up.
+                    ForEach([GroupAction.stop, .quit], id: \.self) { action in
+                        Button(Wording.button(action)) {}
+                            .controlSize(.small)
+                            .hidden()
+                            .accessibilityHidden(true)
+                    }
+                    if let action = user.action {
+                        actionButton(action)
+                    }
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityHint(isExpanded ? Text("Hides the processes") : Text("Shows the processes"))
             if isExpanded {
                 ResourceUserDetails(user: user)
+                    .padding(.leading, 38)
+            }
+            if showsPanel {
+                ActionPanel(user: user, actions: actions, pending: $pending)
                     .padding(.leading, 38)
             }
         }
         .padding(.vertical, 5)
         .padding(.horizontal, 6)
-        .background(isExpanded ? AnyShapeStyle(.quinary) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 6))
+        .background(isExpanded || showsPanel ? AnyShapeStyle(.quinary) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 6))
+    }
+
+    /// Asks first: the row expands to show the processes, with the question under them.
+    private func actionButton(_ action: GroupAction) -> some View {
+        Button {
+            withAnimation(.snappy(duration: 0.2)) {
+                isExpanded = true
+                pending = PendingAction(groupID: user.id, action: action, force: false)
+            }
+        } label: {
+            Text(verbatim: Wording.button(action))
+        }
+        .controlSize(.small)
+        .disabled(pending?.groupID == user.id || actions.state(of: user.id)?.isRunning == true)
+        .accessibilityLabel(Text(verbatim: "\(Wording.button(action)) \(Wording.title(user.group))"))
     }
 
     private var summary: some View {
@@ -59,6 +103,8 @@ struct ResourceUserRow: View {
                         Text(verbatim: note)
                             .foregroundStyle(finding.level.textColor)
                             .fontWeight(.medium)
+                            // The note matters more than the age, which truncates first.
+                            .layoutPriority(1)
                         Text(verbatim: " · ")
                             .foregroundStyle(.secondary)
                     }

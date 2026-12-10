@@ -6,7 +6,10 @@ import VitalsCore
 /// resources, and the other warnings.
 struct PopoverView: View {
     let monitor: Monitor
+    let loginItem: LoginItem
     @State private var expanded: Set<String> = []
+    /// The Stop or Quit the user is asked to confirm.
+    @State private var pending: PendingAction?
     /// The scrolling part's natural height. A scroll view has no height of its own, so the
     /// popover would collapse it; it gets its content's height, up to `maxScrollHeight`.
     @State private var contentHeight: CGFloat = 0
@@ -18,22 +21,35 @@ struct PopoverView: View {
                 VerdictView(overview: overview)
                     .padding(16)
                 Divider()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        MetricsView(snapshot: snapshot, overview: overview)
-                            .padding(.horizontal, 6)
-                        if !overview.resourceUsers.isEmpty {
-                            ResourceUsersView(users: overview.resourceUsers, expanded: $expanded)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            MetricsView(snapshot: snapshot, overview: overview)
+                                .padding(.horizontal, 6)
+                            if !overview.resourceUsers.isEmpty {
+                                ResourceUsersView(
+                                    users: overview.resourceUsers, actions: monitor.actions,
+                                    expanded: $expanded, pending: $pending)
+                            }
+                            if !overview.warnings.isEmpty {
+                                WarningsView(overview: overview)
+                            }
                         }
-                        if !overview.warnings.isEmpty {
-                            WarningsView(overview: overview)
+                        .padding(10)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(height: min(contentHeight, maxScrollHeight))
+                    .onChange(of: pending) { _, pending in
+                        guard let id = pending?.groupID else { return }
+                        // A question on a low row would open below the visible part. Wait for the
+                        // row to finish expanding, then bring its end, with the buttons, into view.
+                        Task {
+                            try? await Task.sleep(for: .milliseconds(250))
+                            withAnimation(.snappy(duration: 0.2)) { proxy.scrollTo(id, anchor: .bottom) }
                         }
                     }
-                    .padding(10)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .frame(height: min(contentHeight, maxScrollHeight))
             } else {
                 HStack(spacing: 8) {
                     ProgressView()
@@ -44,7 +60,7 @@ struct PopoverView: View {
                 .padding(16)
             }
             Divider()
-            FooterView(date: monitor.snapshot?.date)
+            FooterView(date: monitor.snapshot?.date, loginItem: loginItem)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
         }
@@ -52,13 +68,27 @@ struct PopoverView: View {
         .onAppear {
             monitor.isWatched = true
             monitor.refresh()
+            loginItem.refresh()
             #if DEBUG
             // `-VitalsExpandRows <n>` expands the first n rows, for screenshots. Debug builds only.
             let rows = UserDefaults.standard.integer(forKey: "VitalsExpandRows")
             expanded.formUnion(monitor.overview?.resourceUsers.prefix(rows).map(\.id) ?? [])
+            // `-VitalsConfirmRow <n>` asks to confirm row n's action, as its button does. It only
+            // shows the question. Debug builds only.
+            let confirm = UserDefaults.standard.integer(forKey: "VitalsConfirmRow")
+            if confirm > 0, let user = monitor.overview?.resourceUsers.dropFirst(confirm - 1).first,
+               let action = user.action {
+                expanded.insert(user.id)
+                pending = PendingAction(groupID: user.id, action: action, force: false)
+            }
             #endif
         }
-        .onDisappear { monitor.isWatched = false }
+        .onDisappear {
+            monitor.isWatched = false
+            // A question or outcome from an earlier look would be out of date next time.
+            pending = nil
+            monitor.actions.dismissFinished()
+        }
     }
 }
 
@@ -112,9 +142,10 @@ struct WarningsView: View {
     }
 }
 
-/// When the data was measured, and Quit.
+/// When the data was measured, the settings menu, and Quit.
 struct FooterView: View {
     let date: Date?
+    let loginItem: LoginItem
 
     var body: some View {
         HStack {
@@ -126,8 +157,11 @@ struct FooterView: View {
                 }
             }
             Spacer()
-            Button("Quit") {
+            SettingsMenu(loginItem: loginItem)
+            Button {
                 NSApplication.shared.terminate(nil)
+            } label: {
+                Text(verbatim: Wording.button(.quit))
             }
             .keyboardShortcut("q")
         }
@@ -144,6 +178,40 @@ struct FooterView: View {
     }
 }
 
+/// The ⚙ menu: launch at login and the action log.
+struct SettingsMenu: View {
+    let loginItem: LoginItem
+
+    var body: some View {
+        Menu {
+            Toggle(isOn: Binding(get: { loginItem.isEnabled }, set: { loginItem.setEnabled($0) })) {
+                Text("Launch at Login", comment: "Settings menu: start Vitals when you log in.")
+            }
+            if loginItem.needsApproval {
+                Button {
+                    loginItem.openSystemSettings()
+                } label: {
+                    Text("Allow in Login Items…", comment: "Settings menu: macOS waits for the user to allow Vitals to start at login.")
+                }
+            }
+            Divider()
+            Button {
+                NSWorkspace.shared.open(ActionLog.defaultURL)
+            } label: {
+                Text("Show Action Log", comment: "Settings menu: open the list of processes Vitals stopped and apps it quit.")
+            }
+            .disabled(!FileManager.default.fileExists(atPath: ActionLog.defaultURL.path))
+        } label: {
+            Image(systemName: "gearshape")
+                .accessibilityLabel(Text("Settings", comment: "The settings menu button in the popover footer."))
+        }
+        .menuStyle(.button)
+        .buttonStyle(.borderless)
+        .menuIndicator(.hidden)
+        .fixedSize()
+    }
+}
+
 #Preview {
-    PopoverView(monitor: Monitor())
+    PopoverView(monitor: Monitor(), loginItem: LoginItem())
 }

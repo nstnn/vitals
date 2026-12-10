@@ -13,8 +13,14 @@
     "%@ available of %@" : {
       "comment" : "Disk row: free space, then disk size."
     },
+    "%@ did not quit" : {
+      "comment" : "Status after a forced quit. The app's name."
+    },
     "%@ free. A full disk also slows swapping." : {
       "comment" : "Under the disk warning. The free space."
+    },
+    "%@ has not quit. It may be waiting for you to save changes." : {
+      "comment" : "Status 5 seconds after asking an app to quit. The app's name."
     },
     "%@ in use" : {
       "comment" : "CPU row: share of all cores in use."
@@ -24,6 +30,9 @@
     },
     "%@ of %@ used" : {
       "comment" : "Memory row: memory used, then installed memory."
+    },
+    "%@ quit" : {
+      "comment" : "Status: the app quit. The app's name."
     },
     "%@ to full" : {
       "comment" : "Battery row: time until fully charged."
@@ -215,6 +224,52 @@
         }
       }
     },
+    "%lld processes are still running" : {
+      "comment" : "Status 5 seconds after a stop. How many still run.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld process is still running"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld processes are still running"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld processes did not stop" : {
+      "comment" : "Status after a forced stop. How many still run.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld process did not stop"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld processes did not stop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld system services" : {
       "comment" : "Several macOS services.",
       "localizations" : {
@@ -262,11 +317,43 @@
     "A part of macOS." : {
       "comment" : "Explains an unknown system service row."
     },
+    "Actions are off while Vitals shows a recording" : {
+      "comment" : "Status in Debug builds that replay a recorded window instead of this Mac."
+    },
     "All good" : {
       "comment" : "Verdict when nothing is wrong."
     },
+    "Allow in Login Items…" : {
+      "comment" : "Settings menu: macOS waits for the user to allow Vitals to start at login."
+    },
     "An app together with its helper processes." : {
       "comment" : "Explains an app row."
+    },
+    "Asks %lld processes to exit." : {
+      "comment" : "Confirmation before stopping a group: its process count.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Asks %lld process to exit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Asks %lld processes to exit."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Asks the app to quit, freeing %@. It may ask you to save changes first." : {
+      "comment" : "Confirmation before quitting an app. The memory freed, such as: about 3.2 GB."
     },
     "Backs up your files" : {
       "comment" : "Short role of Time Machine."
@@ -279,6 +366,9 @@
     },
     "Bloated" : {
       "comment" : "Row note: a dev server that grew large over hours."
+    },
+    "Builds and dev servers it started keep running." : {
+      "comment" : "Confirmation before stopping a Claude Code session."
     },
     "CPU" : {
       "comment" : "Popover row label for processor usage; also the CPU column of a process list."
@@ -294,6 +384,9 @@
     },
     "Camera on" : {
       "comment" : "Row note: the camera daemons are busy."
+    },
+    "Cancel" : {
+      "comment" : "Button: do not stop or quit."
     },
     "Cause: %@ · %@" : {
       "comment" : "Under the verdict: what uses the most memory or CPU, then how much. Example: Cause: 3 Next.js builds · 12 GB."
@@ -325,6 +418,9 @@
     "Disk almost full" : {
       "comment" : "Warning: the startup disk is almost full."
     },
+    "Dismiss" : {
+      "comment" : "Hides the outcome of a stop or quit action."
+    },
     "Draws every window on screen. Many windows, external displays and animations keep it busy." : {
       "comment" : "Explains the WindowServer row."
     },
@@ -333,6 +429,44 @@
     },
     "Elevated pressure" : {
       "comment" : "Memory pressure level."
+    },
+    "Force Quit" : {
+      "comment" : "Button: end an app at once, losing unsaved changes."
+    },
+    "Force Stop" : {
+      "comment" : "Button: end processes at once (SIGKILL)."
+    },
+    "Force quit %@?" : {
+      "comment" : "Confirmation title before ending an app at once. The app's name."
+    },
+    "Force quitting…" : {
+      "comment" : "Status while an app is ended at once."
+    },
+    "Force stop %lld processes?" : {
+      "comment" : "Confirmation title before ending processes at once. How many still run.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Force stop %lld process?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Force stop %lld processes?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Force stopping…" : {
+      "comment" : "Status while processes are ended at once."
     },
     "Gradle daemon" : {
       "comment" : "Group title: Gradle's background build process."
@@ -361,11 +495,20 @@
     "Indexing" : {
       "comment" : "Row note: Spotlight keeps indexing."
     },
+    "It ends at once. Unsaved changes are lost." : {
+      "comment" : "Confirmation before a forced quit."
+    },
     "It slows the Mac while it works and stops on its own" : {
       "comment" : "Explanation under the Spotlight warning."
     },
+    "It was no longer running" : {
+      "comment" : "Status: the group had exited before the action."
+    },
     "Java build · %@" : {
       "comment" : "Group title. The project folder."
+    },
+    "Launch at Login" : {
+      "comment" : "Settings menu: start Vitals when you log in."
     },
     "Load %@ on %@ cores" : {
       "comment" : "CPU row: one-minute load average, then the number of CPU cores. Example: Load 3.4 on 10 cores."
@@ -434,7 +577,10 @@
       "comment" : "Column title in a group's process list: the process name."
     },
     "Quit" : {
-      "comment" : "Button that quits Vitals."
+      "comment" : "Button in the footer that quits Vitals, and on a row that quits the app after a confirmation."
+    },
+    "Quit %@?" : {
+      "comment" : "Confirmation title. The app's name."
     },
     "Quit System Settings to stop it" : {
       "comment" : "Advice under the Storage scan warning."
@@ -447,6 +593,9 @@
     },
     "Quit the app that uses it if you are not in a call" : {
       "comment" : "Advice under the camera warning. Vitals cannot tell which app uses the camera."
+    },
+    "Quitting…" : {
+      "comment" : "Status while Vitals waits up to 5 seconds for an app to quit."
     },
     "Running for %@ · %@" : {
       "comment" : "Under the warning about a build left running: how long it has run, its memory."
@@ -469,6 +618,12 @@
     "Session finished" : {
       "comment" : "Row note: a build whose Claude Code session is idle or closed."
     },
+    "Settings" : {
+      "comment" : "The settings menu button in the popover footer."
+    },
+    "Show Action Log" : {
+      "comment" : "Settings menu: open the list of processes Vitals stopped and apps it quit."
+    },
     "Shows the processes" : {
       "comment" : "VoiceOver hint on a collapsed group row."
     },
@@ -477,6 +632,18 @@
     },
     "Spotlight is indexing new files" : {
       "comment" : "Warning: Spotlight keeps indexing."
+    },
+    "Stop" : {
+      "comment" : "Button on a row: stop the group's processes. Asks first."
+    },
+    "Stop %@?" : {
+      "comment" : "Confirmation title. The group, such as: Next.js build · shop."
+    },
+    "Stopped" : {
+      "comment" : "Status: every process of the group exited."
+    },
+    "Stopping…" : {
+      "comment" : "Status while Vitals waits up to 5 seconds for processes to exit."
     },
     "Storage settings" : {
       "comment" : "Name of the processes behind System Settings › Storage."
@@ -490,11 +657,17 @@
     "System Settings › Storage measures apps and files. It can keep scanning for as long as System Settings stays open." : {
       "comment" : "Explains the Storage settings row."
     },
+    "That frees %@. Unsaved work is lost." : {
+      "comment" : "Confirmation before stopping a group. The memory freed, such as: about 4.8 GB."
+    },
     "The core of macOS. When the Mac is hot it keeps the CPU busy on purpose, so other work slows down while it cools." : {
       "comment" : "Explains the kernel row."
     },
     "Thermal" : {
       "comment" : "Popover row label for the Mac's thermal state."
+    },
+    "They end at once, without a chance to save or clean up." : {
+      "comment" : "Confirmation before a forced stop."
     },
     "They hold %@. Close the ones you no longer need." : {
       "comment" : "Advice under the idle sessions warning. The sessions' memory together."
@@ -538,8 +711,20 @@
     "WindowServer" : {
       "comment" : "Name of the macOS process that draws the screen."
     },
+    "about %@" : {
+      "comment" : "Memory an action frees. Example: about 4.8 GB."
+    },
     "and %lld more" : {
       "comment" : "Under a process list: how many processes are not shown."
+    },
+    "at least %@" : {
+      "comment" : "Memory an action frees, when macOS hides part of it. Example: at least 1.2 GB."
+    },
+    "macOS did not let Vitals quit it" : {
+      "comment" : "Status: the quit request was refused."
+    },
+    "macOS did not let Vitals stop it" : {
+      "comment" : "Status: the stop signal was refused."
     },
     "macOS kernel" : {
       "comment" : "Name of kernel_task."
