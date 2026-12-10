@@ -5,13 +5,15 @@ import VitalsCore
 // Debug tool: prints a snapshot as JSON, or reports which per-process values are readable.
 
 let usage = """
-    Usage: vitals-dump [--interval <seconds>] [--details] [--access]
+    Usage: vitals-dump [--interval <seconds>] [--details] [--access] [--groups]
 
     Takes two snapshots <interval> seconds apart (default 1) and prints the second as JSON.
 
       --details   Also read the arguments, working directory and listening ports of
                   your own processes.
       --access    Instead of JSON, report which values could be read, by process owner.
+      --groups    Instead of JSON, list the process groups the classifier finds.
+                  With --details, also list each group's processes.
 
     Snapshots hold real command lines and paths. Keep them in the Git-ignored dumps/ folder.
     """
@@ -19,6 +21,7 @@ let usage = """
 var interval = 1.0
 var details = false
 var access = false
+var groups = false
 var arguments = CommandLine.arguments.dropFirst()
 while let argument = arguments.popFirst() {
     switch argument {
@@ -30,6 +33,7 @@ while let argument = arguments.popFirst() {
         interval = value
     case "--details": details = true
     case "--access": access = true
+    case "--groups": groups = true
     case "--help", "-h":
         print(usage)
         exit(0)
@@ -49,6 +53,8 @@ if access {
         readsCommandLine: { $0.userID == currentUser },
         readsListeningPorts: { $0.userID == currentUser }
     )
+} else if groups {
+    options = .classifying()
 } else {
     options = Sampler.Options()
 }
@@ -60,6 +66,8 @@ let snapshot = await sampler.sample()
 
 if access {
     print(accessReport(snapshot.processes))
+} else if groups {
+    print(groupReport(Classifier.classify(snapshot), snapshot: snapshot, listsMembers: details))
 } else {
     let data = try Snapshot.jsonEncoder().encode(snapshot)
     FileHandle.standardOutput.write(data)
@@ -101,5 +109,39 @@ func accessReport(_ processes: [ProcessSample]) -> String {
         let flags = columns.map { "\($0.0)=\($0.1(process) ? "y" : "n")" }.joined(separator: " ")
         lines.append(pad(process.name, 26) + pad("pid \(process.pid)", 10) + pad(user, 20) + flags)
     }
+    return lines.joined(separator: "\n")
+}
+
+func groupReport(_ classification: Classification, snapshot: Snapshot, listsMembers: Bool) -> String {
+    let processes = Dictionary(uniqueKeysWithValues: snapshot.processes.map { ($0.pid, $0) })
+    func pad(_ text: String, _ width: Int) -> String {
+        text.count >= width ? text + " " : text + String(repeating: " ", count: width - text.count)
+    }
+    let ids = Dictionary(uniqueKeysWithValues: classification.groups.enumerated().map { ($1.id, $0 + 1) })
+    var lines = [pad("#", 5) + pad("kind", 15) + pad("name", 28) + pad("procs", 7) + pad("memory", 11)
+        + pad("cpu", 8) + "details"]
+    for (index, group) in classification.groups.enumerated() {
+        let memory = Int64(clamping: group.memoryBytes).formatted(.byteCount(style: .memory))
+            + (group.memoryIsLowerBound ? "+" : "")
+        let cpu = group.cpuPercent.map { String(format: "%.1f", $0) } ?? "-"
+        var details: [String] = []
+        if let tool = group.jvmTool { details.append(tool.rawValue) }
+        if let tool = group.devServerTool { details.append(tool.rawValue) }
+        if let service = group.service { details.append(service.rawValue) }
+        if !group.listeningPorts.isEmpty { details.append("ports " + group.listeningPorts.map(String.init).joined(separator: ",")) }
+        if let owner = group.owningSessionID { details.append("session #\(ids[owner].map(String.init) ?? "?")") }
+        if group.isLaunchedByClaude { details.append("by Claude") }
+        let age = Duration.seconds(Date().timeIntervalSince(group.startTime))
+            .formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2))
+        details.append("up \(age)")
+        lines.append(pad("\(index + 1)", 5) + pad(group.kind.rawValue, 15) + pad(String(group.name.prefix(27)), 28)
+            + pad("\(group.processCount)", 7) + pad(memory, 11) + pad(cpu, 8) + details.joined(separator: " · "))
+        if listsMembers {
+            for pid in group.pids {
+                lines.append("       \(pad("\(pid)", 7))\(processes[pid]?.name ?? "?")")
+            }
+        }
+    }
+    lines += ["", "+ = lower bound: some members only expose resident memory."]
     return lines.joined(separator: "\n")
 }

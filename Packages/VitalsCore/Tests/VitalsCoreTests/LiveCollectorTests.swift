@@ -18,10 +18,14 @@ import Testing
         }
     }
 
+    /// macOS updates the whole-machine tick counters only every few hundred milliseconds.
     @Test func cpuTicksAdvance() async throws {
         let first = try #require(CPUCollector.ticks())
-        try await Task.sleep(for: .milliseconds(200))
-        let second = try #require(CPUCollector.ticks())
+        var second = first
+        for _ in 0..<30 where second == first {
+            try await Task.sleep(for: .milliseconds(100))
+            second = try #require(CPUCollector.ticks())
+        }
         let metrics = CPUCollector.metrics(previous: first, current: second, logicalCores: 8, loadAverage: nil)
         let total = try #require(metrics.userPercent) + #require(metrics.systemPercent) + #require(metrics.idlePercent)
         #expect(abs(total - 100) < 0.001)
@@ -115,8 +119,12 @@ import Testing
         #expect(first.cpu?.idlePercent == nil)
         #expect(first.processes.first { $0.pid == getpid() }?.cpuPercent == nil)
 
-        try await Task.sleep(for: .milliseconds(300))
-        let second = await sampler.sample()
+        // The tick counters behind CPU use can stay unchanged for a few hundred milliseconds.
+        var second = first
+        for _ in 0..<10 where second.cpu?.idlePercent == nil {
+            try await Task.sleep(for: .milliseconds(300))
+            second = await sampler.sample()
+        }
         #expect(second.memory != nil)
         #expect(second.disk != nil)
         #expect(second.thermal != nil)

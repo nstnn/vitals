@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-09T12:00:00Z",
+  "processes": [
+    {
+      "command": "kernel_task",
+      "parentPID": 0,
+      "pid": 0,
+      "startTime": "2026-12-08T07:00:00Z",
+      "userID": 0
+    },
+    {
+      "command": "launchd",
+      "cpuPercent": 0.5,
+      "executablePath": "/sbin/launchd",
+      "parentPID": 0,
+      "pid": 1,
+      "residentBytes": 20971520,
+      "startTime": "2026-12-08T07:00:00Z",
+      "userID": 0
+    },
+    {
+      "command": "mds",
+      "cpuPercent": 12,
+      "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+      "parentPID": 1,
+      "pid": 363,
+      "residentBytes": 83886080,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 0
+    },
+    {
+      "command": "mds_stores",
+      "cpuPercent": 30,
+      "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+      "parentPID": 1,
+      "pid": 534,
+      "residentBytes": 157286400,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 89
+    },
+    {
+      "command": "mdworker_shared",
+      "cpuPercent": 5,
+      "executablePath": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+      "footprintBytes": 41943040,
+      "parentPID": 1,
+      "pid": 600,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "WindowServer",
+      "cpuPercent": 15,
+      "executablePath": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+      "parentPID": 1,
+      "pid": 407,
+      "residentBytes": 209715200,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 88
+    },
+    {
+      "command": "appleh13camerad",
+      "cpuPercent": 1,
+      "executablePath": "/usr/sbin/appleh13camerad",
+      "parentPID": 1,
+      "pid": 545,
+      "residentBytes": 5242880,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 262
+    },
+    {
+      "command": "StorageManagemen",
+      "cpuPercent": 45,
+      "executablePath": "/System/Library/PrivateFrameworks/StorageManagement.framework/Versions/A/Resources/StorageManagementService",
+      "parentPID": 1,
+      "pid": 700,
+      "residentBytes": 314572800,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 0
+    },
+    {
+      "command": "ApplicationsStor",
+      "cpuPercent": 32,
+      "executablePath": "/System/Library/ExtensionKit/Extensions/ApplicationsStorageExtension.appex/Contents/MacOS/ApplicationsStorageExtension",
+      "footprintBytes": 209715200,
+      "parentPID": 1,
+      "pid": 701,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "mds",
+      "executablePath": "/Users/dev/bin/mds",
+      "footprintBytes": 1048576,
+      "parentPID": 1,
+      "pid": 710,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Claude",
+      "cpuPercent": 3,
+      "executablePath": "/Applications/Claude.app/Contents/MacOS/Claude",
+      "footprintBytes": 419430400,
+      "parentPID": 1,
+      "pid": 1000,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "chrome_crashpad_",
+      "executablePath": "/Applications/Claude.app/Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler",
+      "footprintBytes": 5242880,
+      "parentPID": 1,
+      "pid": 1001,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Claude Helper (R",
+      "cpuPercent": 8,
+      "executablePath": "/Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)",
+      "footprintBytes": 629145600,
+      "parentPID": 1000,
+      "pid": 1002,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "/Applications/Claude.app/Contents/Helpers/disclaimer",
+        "--pgroup",
+        "--",
+        "/Users/dev/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude",
+        "--output-format",
+        "stream-json"
+      ],
+      "command": "disclaimer",
+      "executablePath": "/Applications/Claude.app/Contents/Helpers/disclaimer",
+      "footprintBytes": 1048576,
+      "parentPID": 1000,
+      "pid": 1010,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "/Users/dev/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude",
+        "--output-format",
+        "stream-json"
+      ],
+      "command": "claude",
+      "cpuPercent": 2,
+      "executablePath": "/Users/dev/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude",
+      "footprintBytes": 314572800,
+      "parentPID": 1010,
+      "pid": 1011,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/shop"
+    },
+    {
+      "arguments": [
+        "node",
+        "/opt/homebrew/bin/some-mcp-server"
+      ],
+      "command": "node",
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 41943040,
+      "listeningPorts": [],
+      "parentPID": 1011,
+      "pid": 1012,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/shop"
+    },
+    {
+      "command": "zsh",
+      "executablePath": "/bin/zsh",
+      "footprintBytes": 3145728,
+      "parentPID": 1011,
+      "pid": 1013,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "command": "node",
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 62914560,
+      "listeningPorts": [],
+      "parentPID": 1013,
+      "pid": 1014,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/shop"
+    },
+    {
+      "command": "sh",
+      "executablePath": "/bin/sh",
+      "footprintBytes": 1048576,
+      "parentPID": 1014,
+      "pid": 1015,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "next-build",
+        "",
+        ""
+      ],
+      "command": "node",
+      "cpuPercent": 180,
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 5153960755,
+      "listeningPorts": [],
+      "parentPID": 1015,
+      "pid": 1016,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/shop"
+    },
+    {
+      "arguments": [
+        "/opt/homebrew/bin/node",
+        "/Users/dev/Code/shop/node_modules/next/dist/compiled/jest-worker/processChild.js"
+      ],
+      "command": "node",
+      "cpuPercent": 90,
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 1825361100,
+      "listeningPorts": [],
+      "parentPID": 1016,
+      "pid": 1017,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/shop"
+    },
+    {
+      "command": "disclaimer",
+      "executablePath": "/Applications/Claude.app/Contents/Helpers/disclaimer",
+      "footprintBytes": 1048576,
+      "parentPID": 1000,
+      "pid": 1020,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "/Users/dev/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude",
+        "--output-format",
+        "stream-json"
+      ],
+      "command": "claude",
+      "cpuPercent": 0,
+      "executablePath": "/Users/dev/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude",
+      "footprintBytes": 262144000,
+      "parentPID": 1020,
+      "pid": 1021,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/blog"
+    },
+    {
+      "command": "zsh",
+      "executablePath": "/bin/zsh",
+      "footprintBytes": 3145728,
+      "parentPID": 1021,
+      "pid": 1022,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "node",
+        "/Users/dev/Code/blog/node_modules/.bin/next",
+        "dev",
+        "--port",
+        "3030"
+      ],
+      "command": "node",
+      "cpuPercent": 0.5,
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 209715200,
+      "listeningPorts": [],
+      "parentPID": 1022,
+      "pid": 1023,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/blog"
+    },
+    {
+      "arguments": [
+        "next-server (v16.0.0)"
+      ],
+      "command": "node",
+      "cpuPercent": 2,
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 6764573491,
+      "listeningPorts": [
+        3030
+      ],
+      "parentPID": 1023,
+      "pid": 1024,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/blog"
+    },
+    {
+      "command": "Terminal",
+      "cpuPercent": 1,
+      "executablePath": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+      "footprintBytes": 125829120,
+      "parentPID": 1,
+      "pid": 1100,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "login",
+      "executablePath": "/usr/bin/login",
+      "parentPID": 1100,
+      "pid": 1101,
+      "residentBytes": 2097152,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 0
+    },
+    {
+      "arguments": [
+        "-zsh"
+      ],
+      "command": "zsh",
+      "executablePath": "/bin/zsh",
+      "footprintBytes": 3145728,
+      "parentPID": 1101,
+      "pid": 1102,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "claude"
+      ],
+      "command": "2.1.0",
+      "cpuPercent": 1,
+      "executablePath": "/Users/dev/.local/share/claude/versions/2.1.0",
+      "footprintBytes": 293601280,
+      "parentPID": 1102,
+      "pid": 1103,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/api"
+    },
+    {
+      "command": "zsh",
+      "executablePath": "/bin/zsh",
+      "footprintBytes": 3145728,
+      "parentPID": 1103,
+      "pid": 1104,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "java",
+        "-classpath",
+        "/opt/homebrew/Cellar/maven/3.9.9/libexec/boot/plexus-classworlds-2.8.0.jar",
+        "org.codehaus.plexus.classworlds.launcher.Launcher",
+        "test"
+      ],
+      "command": "java",
+      "cpuPercent": 5,
+      "executablePath": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+      "footprintBytes": 524288000,
+      "parentPID": 1104,
+      "pid": 1105,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/api"
+    },
+    {
+      "arguments": [
+        "java",
+        "-jar",
+        "/Users/dev/Code/api/target/surefire/surefirebooter-1.jar"
+      ],
+      "command": "java",
+      "cpuPercent": 150,
+      "executablePath": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+      "footprintBytes": 1288490188,
+      "parentPID": 1105,
+      "pid": 1106,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/api"
+    },
+    {
+      "command": "login",
+      "executablePath": "/usr/bin/login",
+      "parentPID": 1100,
+      "pid": 1111,
+      "residentBytes": 2097152,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 0
+    },
+    {
+      "arguments": [
+        "-zsh"
+      ],
+      "command": "zsh",
+      "executablePath": "/bin/zsh",
+      "footprintBytes": 3145728,
+      "parentPID": 1111,
+      "pid": 1112,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Python",
+      "cpuPercent": 99,
+      "executablePath": "/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+      "footprintBytes": 2684354560,
+      "parentPID": 1112,
+      "pid": 1113,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Python",
+      "cpuPercent": 99,
+      "executablePath": "/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
+      "footprintBytes": 1610612736,
+      "parentPID": 1113,
+      "pid": 1114,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Brave Browser",
+      "cpuPercent": 4,
+      "executablePath": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+      "footprintBytes": 419430400,
+      "parentPID": 1,
+      "pid": 1200,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "Brave Browser He",
+      "cpuPercent": 20,
+      "executablePath": "/Applications/Brave Browser.app/Contents/Frameworks/Brave Browser Framework.framework/Versions/1.0/Helpers/Brave Browser Helper (Renderer).app/Contents/MacOS/Brave Browser Helper (Renderer)",
+      "footprintBytes": 2684354560,
+      "parentPID": 1200,
+      "pid": 1201,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "/Users/dev/.local/bin/claude",
+        "--chrome-native-host"
+      ],
+      "command": "2.1.0",
+      "executablePath": "/Users/dev/.local/share/claude/versions/2.1.0",
+      "footprintBytes": 6291456,
+      "parentPID": 1200,
+      "pid": 1202,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "someagent",
+      "executablePath": "/usr/local/bin/someagent",
+      "footprintBytes": 31457280,
+      "parentPID": 1,
+      "pid": 1300,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "command": "someagent-work",
+      "executablePath": "/usr/local/bin/someagent-worker",
+      "footprintBytes": 10485760,
+      "parentPID": 1300,
+      "pid": 1301,
+      "startTime": "2026-12-09T08:00:00Z",
+      "userID": 501
+    },
+    {
+      "arguments": [
+        "node",
+        "/Users/dev/Code/site/node_modules/.bin/vite"
+      ],
+      "command": "node",
+      "cpuPercent": 1,
+      "executablePath": "/opt/homebrew/Cellar/node/25.0.0/bin/node",
+      "footprintBytes": 314572800,
+      "listeningPorts": [
+        5173
+      ],
+      "parentPID": 1500,
+      "pid": 1400,
+      "startTime": "2026-12-09T09:00:00Z",
+      "userID": 501,
+      "workingDirectory": "/Users/dev/Code/site"
+    },
+    {
+      "command": "sleep",
+      "executablePath": "/bin/sleep",
+      "footprintBytes": 1048576,
+      "parentPID": 1,
+      "pid": 1500,
+      "startTime": "2026-12-09T10:00:00Z",
+      "userID": 501
+    }
+  ]
+}

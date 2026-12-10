@@ -23,7 +23,7 @@ public final class Monitor {
     public init(
         interval: Duration = .seconds(3),
         processInterval: Duration = .seconds(10),
-        options: Sampler.Options = Sampler.Options()
+        options: Sampler.Options = .classifying()
     ) {
         self.interval = interval
         self.processInterval = processInterval
