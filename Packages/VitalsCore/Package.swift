@@ -6,9 +6,11 @@ let package = Package(
     platforms: [.macOS(.v26)],
     products: [
         .library(name: "VitalsCore", targets: ["VitalsCore"]),
+        .executable(name: "vitals-dump", targets: ["VitalsDump"]),
     ],
     targets: [
         .target(name: "VitalsCore"),
+        .executableTarget(name: "VitalsDump", dependencies: ["VitalsCore"]),
         .testTarget(name: "VitalsCoreTests", dependencies: ["VitalsCore"]),
     ]
 )

@@ -1,0 +1,105 @@
+import Darwin
+import Foundation
+import VitalsCore
+
+// Debug tool: prints a snapshot as JSON, or reports which per-process values are readable.
+
+let usage = """
+    Usage: vitals-dump [--interval <seconds>] [--details] [--access]
+
+    Takes two snapshots <interval> seconds apart (default 1) and prints the second as JSON.
+
+      --details   Also read the arguments, working directory and listening ports of
+                  your own processes.
+      --access    Instead of JSON, report which values could be read, by process owner.
+
+    Snapshots hold real command lines and paths. Keep them in the Git-ignored dumps/ folder.
+    """
+
+var interval = 1.0
+var details = false
+var access = false
+var arguments = CommandLine.arguments.dropFirst()
+while let argument = arguments.popFirst() {
+    switch argument {
+    case "--interval":
+        guard let value = arguments.popFirst().flatMap(Double.init), value > 0 else {
+            FileHandle.standardError.write(Data("--interval needs a positive number of seconds.\n".utf8))
+            exit(64)
+        }
+        interval = value
+    case "--details": details = true
+    case "--access": access = true
+    case "--help", "-h":
+        print(usage)
+        exit(0)
+    default:
+        FileHandle.standardError.write(Data("Unknown argument \(argument). Use --help.\n".utf8))
+        exit(64)
+    }
+}
+
+let currentUser = getuid()
+let options: Sampler.Options
+if access {
+    // Try every read on every process; the report counts what succeeded.
+    options = Sampler.Options(readsCommandLine: { _ in true }, readsListeningPorts: { _ in true })
+} else if details {
+    options = Sampler.Options(
+        readsCommandLine: { $0.userID == currentUser },
+        readsListeningPorts: { $0.userID == currentUser }
+    )
+} else {
+    options = Sampler.Options()
+}
+
+let sampler = Sampler(options: options)
+_ = await sampler.sample()
+try await Task.sleep(for: .seconds(interval))
+let snapshot = await sampler.sample()
+
+if access {
+    print(accessReport(snapshot.processes))
+} else {
+    let data = try Snapshot.jsonEncoder().encode(snapshot)
+    FileHandle.standardOutput.write(data)
+    print()
+}
+
+func accessReport(_ processes: [ProcessSample]) -> String {
+    let columns: [(String, (ProcessSample) -> Bool)] = [
+        ("path", { $0.executablePath != nil }),
+        ("footprint", { $0.footprintBytes != nil }),
+        ("cpu-time", { $0.cpuTimeSeconds != nil }),
+        ("ps-only", { $0.footprintBytes == nil && $0.residentBytes != nil }),
+        ("args", { $0.arguments != nil }),
+        ("cwd", { $0.workingDirectory != nil }),
+        ("ports", { $0.listeningPorts != nil }),
+    ]
+    func owner(_ process: ProcessSample) -> String {
+        process.userID == currentUser ? "you" : process.userID == 0 ? "root" : "other users"
+    }
+    func pad(_ text: String, _ width: Int) -> String {
+        text.count >= width ? text + " " : text + String(repeating: " ", count: width - text.count)
+    }
+
+    var lines = ["Readable values by process owner (count of processes):", ""]
+    lines.append(pad("owner", 13) + pad("total", 7) + columns.map { pad($0.0, 11) }.joined())
+    for group in ["you", "root", "other users"] {
+        let members = processes.filter { owner($0) == group }
+        lines.append(pad(group, 13) + pad("\(members.count)", 7)
+            + columns.map { column in pad("\(members.filter(column.1).count)", 11) }.joined())
+    }
+
+    let names: Set<String> = [
+        "kernel_task", "launchd", "WindowServer", "loginwindow", "mds", "mds_stores", "mdworker_shared",
+        "StorageManagementService", "coreaudiod", "appleh13camerad", "backupd",
+    ]
+    lines += ["", "Named system processes (y = readable):", ""]
+    for process in processes.filter({ names.contains($0.name) }).sorted(by: { ($0.name, $0.pid) < ($1.name, $1.pid) }) {
+        let user = getpwuid(process.userID).map { String(cString: $0.pointee.pw_name) } ?? "\(process.userID)"
+        let flags = columns.map { "\($0.0)=\($0.1(process) ? "y" : "n")" }.joined(separator: " ")
+        lines.append(pad(process.name, 26) + pad("pid \(process.pid)", 10) + pad(user, 20) + flags)
+    }
+    return lines.joined(separator: "\n")
+}

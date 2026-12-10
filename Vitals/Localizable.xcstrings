@@ -1,15 +1,93 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "No data yet." : {
-      "comment" : "Popover placeholder shown before any metrics are collected."
+    "%@ available of %@" : {
+      "comment" : "Disk row: available space, then total capacity. Example: 43.7 GB available of 494.4 GB."
+    },
+    "%@ idle" : {
+      "comment" : "CPU row: share of CPU time that was idle. Example: 63% idle."
+    },
+    "%@ left" : {
+      "comment" : "Battery row: estimated time until the battery is empty. Example: 1 hr, 35 min left."
+    },
+    "%@ of %@" : {
+      "comment" : "Swap row: swap used, then swap size. Example: 6.3 GB of 8 GB."
+    },
+    "%@ of %@ used" : {
+      "comment" : "Memory row: memory used, then installed memory. Example: 11.2 GB of 16 GB used."
+    },
+    "%@ to full" : {
+      "comment" : "Battery row: estimated time until the battery is fully charged. Example: 40 min to full."
+    },
+    "Battery" : {
+      "comment" : "Popover row label for the battery state."
+    },
+    "CPU" : {
+      "comment" : "Popover row label for processor usage."
+    },
+    "Charged" : {
+      "comment" : "Battery row: on a power adapter and fully charged."
+    },
+    "Charging" : {
+      "comment" : "Battery row: the battery is charging."
+    },
+    "Collecting…" : {
+      "comment" : "Popover placeholder shown before the first measurement arrives."
+    },
+    "Critical" : {
+      "comment" : "Thermal row: the Mac is critically hot and heavily slowed down."
+    },
+    "Disk" : {
+      "comment" : "Popover row label for free space on the startup disk."
+    },
+    "Elevated" : {
+      "comment" : "Thermal row: the Mac is somewhat warm."
+    },
+    "Elevated pressure" : {
+      "comment" : "Memory row: macOS reports elevated memory pressure."
+    },
+    "High" : {
+      "comment" : "Thermal row: the Mac is hot and being slowed down."
+    },
+    "High pressure" : {
+      "comment" : "Memory row: macOS reports critical memory pressure."
+    },
+    "Memory" : {
+      "comment" : "Popover row label for memory use."
+    },
+    "Normal" : {
+      "comment" : "Thermal row: the Mac's temperature is normal."
+    },
+    "Normal pressure" : {
+      "comment" : "Memory row: macOS reports normal memory pressure."
+    },
+    "On battery" : {
+      "comment" : "Battery row: running on battery power."
+    },
+    "Plugged in" : {
+      "comment" : "Battery row: on a power adapter but not charging."
+    },
+    "Processes" : {
+      "comment" : "Popover row label for the number of running processes."
     },
     "Quit" : {
       "comment" : "Button that quits Vitals."
     },
+    "Swap" : {
+      "comment" : "Popover row label for swap space use."
+    },
+    "Thermal" : {
+      "comment" : "Popover row label for the Mac's thermal state."
+    },
+    "Updated %@" : {
+      "comment" : "Popover footer: time of the latest measurement. Example: Updated 10:42:07."
+    },
     "Vitals" : {
       "comment" : "App name, used as the menu bar item's accessibility title.",
       "shouldTranslate" : false
+    },
+    "load %@" : {
+      "comment" : "CPU row: one-minute load average. Example: load 2.41."
     }
   },
   "version" : "1.0"
