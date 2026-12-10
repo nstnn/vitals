@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "No data yet." : {
+      "comment" : "Popover placeholder shown before any metrics are collected."
+    },
+    "Quit" : {
+      "comment" : "Button that quits Vitals."
+    },
+    "Vitals" : {
+      "comment" : "App name, used as the menu bar item's accessibility title.",
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}

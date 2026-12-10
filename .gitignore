@@ -1,0 +1,39 @@
+# Documents stay local; only README.md and AGENTS.md are public.
+/plan/
+/docs/
+*.md
+!/README.md
+!/AGENTS.md
+
+# macOS
+.DS_Store
+
+# Build products and local Xcode state
+/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Personal signing material and local overrides
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.local.xcconfig
+.env*
+
+# Raw snapshots recorded on a real Mac: real command lines, paths and app names.
+# Scrub them before copying anything into the test fixtures.
+/dumps/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Logs
+*.log
