@@ -1,126 +1,154 @@
 import SwiftUI
 import VitalsCore
 
-/// One row per metric. A value that could not be read shows "—".
+/// The key metrics: a meter and one or two lines each. A value that could not be read shows "—".
 struct MetricsView: View {
     let snapshot: Snapshot
+    let overview: Overview
 
     var body: some View {
-        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 6) {
-            row("Memory", memory)
-            row("Swap", swap)
-            row("CPU", cpu)
-            row("Disk", disk)
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 10, verticalSpacing: 8) {
+            row("Memory", overview.memory, memory, memoryDetail)
+            row("CPU", overview.cpu, cpu, cpuDetail)
+            row("Disk", overview.disk, disk, nil)
             if let battery = snapshot.battery {
-                row("Battery", Self.describe(battery))
+                row("Battery", overview.battery, Self.charge(battery), Format.join(Self.time(battery), Self.temperature(battery), hot))
+            } else {
+                row("Thermal", nil, snapshot.thermal.map(Self.describe), nil)
             }
-            row("Thermal", snapshot.thermal.map(Self.describe))
-            row("Processes", snapshot.processes.isEmpty ? nil : snapshot.processes.count.formatted())
         }
     }
 
-    private func row(_ label: LocalizedStringKey, _ value: String?) -> some View {
+    private func row(_ label: LocalizedStringKey, _ meter: Meter?, _ value: String?, _ detail: String?) -> some View {
         GridRow {
             Text(label)
                 .foregroundStyle(.secondary)
-            Text(verbatim: value ?? "—")
-                .monospacedDigit()
+            MeterBar(meter: meter)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: value ?? "—")
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .monospacedDigit()
+            .gridColumnAlignment(.leading)
         }
     }
+
+    // MARK: - Values
 
     private var memory: String? {
         guard let memory = snapshot.memory else { return nil }
-        let used = Self.memoryBytes(memory.usedBytes)
-        let total = Self.memoryBytes(memory.totalBytes)
-        return Self.join(
-            memory.pressure.map(Self.describe),
-            String(localized: "\(used) of \(total) used")
-        )
+        let used = Format.memory(memory.usedBytes)
+        let total = Format.memory(memory.totalBytes)
+        return String(localized: "\(used) of \(total) used", comment: "Memory row: memory used, then installed memory.")
     }
 
-    private var swap: String? {
-        guard let swap = snapshot.memory?.swap else { return nil }
-        let used = Self.memoryBytes(swap.usedBytes)
-        let total = Self.memoryBytes(swap.totalBytes)
-        return String(localized: "\(used) of \(total)")
+    private var memoryDetail: String? {
+        guard let memory = snapshot.memory else { return nil }
+        let swap = memory.swap.flatMap { swap -> String? in
+            guard swap.usedBytes > 0 else { return nil }
+            return String(localized: "Swap \(Format.memory(swap.usedBytes)) of \(Format.memory(swap.totalBytes))",
+                          comment: "Memory row: swap used, then swap size. Example: Swap 6.3 GB of 8 GB.")
+        }
+        return Format.join(memory.pressure.map(Self.describe), swap)
     }
 
     private var cpu: String? {
-        guard let cpu = snapshot.cpu else { return nil }
-        let idle = cpu.idlePercent.map { String(localized: "\(Self.percent($0)) idle") }
-        let load = cpu.loadAverage.map {
-            String(localized: "load \($0.oneMinute.formatted(.number.precision(.fractionLength(2))))")
-        }
-        return Self.join(idle, load)
+        guard let idle = snapshot.cpu?.idlePercent else { return nil }
+        return String(localized: "\(Format.percent(100 - idle)) in use", comment: "CPU row: share of all cores in use.")
+    }
+
+    private var cpuDetail: String? {
+        guard let cpu = snapshot.cpu, let load = cpu.loadAverage else { return nil }
+        return String(
+            localized: "Load \(load.oneMinute.formatted(.number.precision(.fractionLength(1)))) on \(String(cpu.logicalCores)) cores",
+            comment: "CPU row: one-minute load average, then the number of CPU cores. Example: Load 3.4 on 10 cores.")
     }
 
     private var disk: String? {
-        guard let disk = snapshot.disk, let available = disk.availableBytes else { return nil }
-        let free = Self.fileBytes(available)
-        let total = Self.fileBytes(disk.totalBytes)
-        return String(localized: "\(free) available of \(total)")
+        guard let disk = snapshot.disk, let available = disk.availableBytes ?? disk.freeBytes else { return nil }
+        return String(localized: "\(Format.file(available)) available of \(Format.file(disk.totalBytes))",
+                      comment: "Disk row: free space, then disk size.")
     }
 
-    private static func describe(_ battery: BatteryMetrics) -> String? {
+    /// The thermal state when it is above normal, for the battery row.
+    private var hot: String? {
+        guard let thermal = snapshot.thermal, thermal != .nominal else { return nil }
+        return Self.describe(thermal)
+    }
+
+    private static func charge(_ battery: BatteryMetrics) -> String? {
         let state: String? = if battery.isCharging == true {
-            String(localized: "Charging")
+            String(localized: "Charging", comment: "Battery state.")
         } else if battery.isOnACPower == true {
-            battery.isFullyCharged == true ? String(localized: "Charged") : String(localized: "Plugged in")
+            battery.isFullyCharged == true
+                ? String(localized: "Charged", comment: "Battery state.")
+                : String(localized: "Plugged in", comment: "Battery state: on power, not charging.")
         } else if battery.isOnACPower == false {
-            String(localized: "On battery")
+            String(localized: "On battery", comment: "Battery state.")
         } else {
             nil
         }
-        let time: String? = if battery.isCharging == true, let minutes = battery.minutesToFull, minutes > 0 {
-            String(localized: "\(duration(minutes: minutes)) to full")
+        return Format.join(battery.percent.map { Format.percent(Double($0)) }, state)
+    }
+
+    private static func time(_ battery: BatteryMetrics) -> String? {
+        if battery.isCharging == true, let minutes = battery.minutesToFull, minutes > 0 {
+            String(localized: "\(Format.duration(Double(minutes) * 60)) to full", comment: "Battery row: time until fully charged.")
         } else if battery.isOnACPower == false, let minutes = battery.minutesToEmpty {
-            String(localized: "\(duration(minutes: minutes)) left")
+            String(localized: "\(Format.duration(Double(minutes) * 60)) left", comment: "Battery row: time left on battery.")
         } else {
             nil
         }
-        let temperature = battery.temperatureCelsius.map {
+    }
+
+    private static func temperature(_ battery: BatteryMetrics) -> String? {
+        battery.temperatureCelsius.map {
             Measurement(value: $0, unit: UnitTemperature.celsius).formatted(
                 .measurement(width: .abbreviated, usage: .asProvided,
                              numberFormatStyle: .number.precision(.fractionLength(0))))
         }
-        return join(battery.percent.map { percent(Double($0)) }, state, time, temperature)
     }
 
     private static func describe(_ pressure: MemoryPressure) -> String {
         switch pressure {
-        case .normal: String(localized: "Normal pressure")
-        case .warning: String(localized: "Elevated pressure")
-        case .critical: String(localized: "High pressure")
+        case .normal: String(localized: "Normal pressure", comment: "Memory pressure level.")
+        case .warning: String(localized: "Elevated pressure", comment: "Memory pressure level.")
+        case .critical: String(localized: "High pressure", comment: "Memory pressure level.")
         }
     }
 
     private static func describe(_ thermal: ThermalState) -> String {
         switch thermal {
-        case .nominal: String(localized: "Normal")
-        case .fair: String(localized: "Elevated")
-        case .serious: String(localized: "High")
-        case .critical: String(localized: "Critical")
+        case .nominal: String(localized: "Normal temperature", comment: "Thermal state.")
+        case .fair: String(localized: "Warm", comment: "Thermal state: slightly elevated.")
+        case .serious: String(localized: "Hot, throttled", comment: "Thermal state: macOS slows the Mac down.")
+        case .critical: String(localized: "Very hot, throttled", comment: "Thermal state: macOS slows the Mac down a lot.")
         }
     }
+}
 
-    private static func join(_ parts: String?...) -> String? {
-        let present = parts.compactMap(\.self)
-        return present.isEmpty ? nil : present.joined(separator: " · ")
-    }
+/// A thin bar: grey while all is well, yellow or red when a finding says otherwise. Not the
+/// accent colour, which can itself be yellow or red.
+struct MeterBar: View {
+    let meter: Meter?
 
-    private static func memoryBytes(_ bytes: UInt64) -> String {
-        Int64(clamping: bytes).formatted(.byteCount(style: .memory))
-    }
-
-    private static func fileBytes(_ bytes: UInt64) -> String {
-        Int64(clamping: bytes).formatted(.byteCount(style: .file))
-    }
-
-    private static func percent(_ value: Double) -> String {
-        (value / 100).formatted(.percent.precision(.fractionLength(0)))
-    }
-
-    private static func duration(minutes: Int) -> String {
-        Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
+    var body: some View {
+        Capsule()
+            .fill(meter == nil ? AnyShapeStyle(.clear) : AnyShapeStyle(.quaternary))
+            .overlay(alignment: .leading) {
+                if let meter {
+                    GeometryReader { proxy in
+                        Capsule()
+                            .fill(meter.level == .ok ? Color.secondary : meter.level.color)
+                            .frame(width: max(proxy.size.height, proxy.size.width * meter.fraction))
+                    }
+                }
+            }
+            .frame(width: 64, height: 6)
+            .accessibilityHidden(true)
     }
 }

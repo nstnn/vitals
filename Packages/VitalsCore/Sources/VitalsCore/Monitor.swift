@@ -4,8 +4,9 @@ import Observation
 /// Samples the Mac on a schedule and publishes the latest snapshot to the interface.
 ///
 /// Global metrics are sampled every `interval`; the process list, which costs several times
-/// more, every `processInterval`. It also samples right away when the kernel reports a memory
-/// pressure or thermal change. Every sample is classified and diagnosed over a rolling window.
+/// more, every `processInterval`, or every `interval` while ``isWatched``. It also samples right
+/// away when the kernel reports a memory pressure or thermal change. Every sample is classified
+/// and diagnosed over a rolling window.
 @MainActor
 @Observable
 public final class Monitor {
@@ -14,6 +15,11 @@ public final class Monitor {
     public private(set) var classification: Classification?
     /// The steadied diagnosis: what the icon and verdict show.
     public private(set) var diagnosis = Diagnosis(date: .distantPast, findings: [])
+    /// What the popover shows; `nil` until the first sample.
+    public private(set) var overview: Overview?
+    /// Set while someone looks at the data, such as while the popover is open: the process list
+    /// is then scanned every `interval`, so the list stays current.
+    @ObservationIgnored public var isWatched = false
     public let interval: Duration
     public let processInterval: Duration
     public let thresholds: Thresholds
@@ -26,6 +32,8 @@ public final class Monitor {
     @ObservationIgnored private var lastProcessScan: ContinuousClock.Instant?
     @ObservationIgnored private var pressureSource: (any DispatchSourceMemoryPressure)?
     @ObservationIgnored private var thermalObserver: (any NSObjectProtocol)?
+    /// Set by ``init(replaying:thresholds:)``: the monitor shows a recorded window and never samples.
+    @ObservationIgnored private var isReplay = false
 
     public init(
         interval: Duration = .seconds(3),
@@ -41,10 +49,26 @@ public final class Monitor {
         self.hysteresis = Hysteresis(thresholds)
     }
 
+    /// A monitor that shows a recorded window, such as a diagnosis fixture, instead of this Mac.
+    /// It diagnoses the whole window at once, without hysteresis, and never samples.
+    public convenience init(replaying snapshots: [Snapshot], thresholds: Thresholds = .default) {
+        self.init(thresholds: thresholds)
+        isReplay = true
+        for snapshot in snapshots { window.append(snapshot) }
+        guard let snapshot = window.latest, let classification = window.classification else { return }
+        publish(snapshot, classification, Diagnostician.diagnose(window, thresholds: thresholds))
+    }
+
+    /// Replays a JSON array of snapshots, oldest first, such as a fixture's `window.json`.
+    public convenience init(replayingContentsOf url: URL, thresholds: Thresholds = .default) throws {
+        let snapshots = try Snapshot.jsonDecoder().decode([Snapshot].self, from: Data(contentsOf: url))
+        self.init(replaying: snapshots, thresholds: thresholds)
+    }
+
     public var isRunning: Bool { loop != nil }
 
     public func start() {
-        guard loop == nil else { return }
+        guard loop == nil, !isReplay else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
@@ -69,6 +93,7 @@ public final class Monitor {
     /// Samples everything now, for example when the popover opens, unless a sample started within
     /// the last second: rates over a shorter interval are noise.
     public func refresh() {
+        guard !isReplay else { return }
         if let lastSampleStart, lastSampleStart.duration(to: .now) < .seconds(1) { return }
         Task { await sampleNow(forcingProcessScan: true) }
     }
@@ -77,7 +102,8 @@ public final class Monitor {
         let now = ContinuousClock.now
         lastSampleStart = now
         // Half a tick of slack, so a 10 s process interval on 3 s ticks scans every 9 s, not 12 s.
-        let scanDue = lastProcessScan.map { $0.duration(to: now) >= processInterval - interval / 2 } ?? true
+        let scanEvery = isWatched ? interval : processInterval
+        let scanDue = lastProcessScan.map { $0.duration(to: now) >= scanEvery - interval / 2 } ?? true
         let scanning = forcingProcessScan || scanDue
         if scanning { lastProcessScan = now }
         let snapshot = await sampler.sample(scanningProcesses: scanning)
@@ -85,9 +111,14 @@ public final class Monitor {
         let classification = scanning || self.classification?.groups.isEmpty != false
             ? Classifier.classify(snapshot) : self.classification!
         window.append(snapshot, classification: classification)
+        publish(snapshot, classification, hysteresis.update(Diagnostician.diagnose(window, thresholds: thresholds)))
+    }
+
+    private func publish(_ snapshot: Snapshot, _ classification: Classification, _ diagnosis: Diagnosis) {
         self.snapshot = snapshot
         self.classification = classification
-        diagnosis = hysteresis.update(Diagnostician.diagnose(window, thresholds: thresholds))
+        self.diagnosis = diagnosis
+        overview = Overview(snapshot: snapshot, classification: classification, diagnosis: diagnosis)
     }
 
     private func observeSystemEvents() {

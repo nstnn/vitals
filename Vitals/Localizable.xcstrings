@@ -1,93 +1,569 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ available of %@" : {
-      "comment" : "Disk row: available space, then total capacity. Example: 43.7 GB available of 494.4 GB."
+    "%@ CPU" : {
+      "comment" : "CPU use of a process or group; 100% is one full core."
     },
-    "%@ idle" : {
-      "comment" : "CPU row: share of CPU time that was idle. Example: 63% idle."
+    "%@ after %@. Restart it to free the memory." : {
+      "comment" : "Advice under the dev server warning: its memory, then its uptime."
+    },
+    "%@ and %lld more" : {
+      "comment" : "Cause made of several kinds of groups: the largest, then how many others."
+    },
+    "%@ available of %@" : {
+      "comment" : "Disk row: free space, then disk size."
+    },
+    "%@ free. A full disk also slows swapping." : {
+      "comment" : "Under the disk warning. The free space."
+    },
+    "%@ in use" : {
+      "comment" : "CPU row: share of all cores in use."
     },
     "%@ left" : {
-      "comment" : "Battery row: estimated time until the battery is empty. Example: 1 hr, 35 min left."
-    },
-    "%@ of %@" : {
-      "comment" : "Swap row: swap used, then swap size. Example: 6.3 GB of 8 GB."
+      "comment" : "Battery row: time left on battery."
     },
     "%@ of %@ used" : {
-      "comment" : "Memory row: memory used, then installed memory. Example: 11.2 GB of 16 GB used."
+      "comment" : "Memory row: memory used, then installed memory."
     },
     "%@ to full" : {
-      "comment" : "Battery row: estimated time until the battery is fully charged. Example: 40 min to full."
+      "comment" : "Battery row: time until fully charged."
+    },
+    "%@ · running for %@ · %@" : {
+      "comment" : "Under the warning about a build left running: the build, how long it has run, its memory."
+    },
+    "%lld Claude sessions" : {
+      "comment" : "Several Claude Code sessions.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Claude session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Claude sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Java builds" : {
+      "comment" : "Several Maven or Gradle builds.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Java build"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Java builds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Next.js builds" : {
+      "comment" : "Several Next.js builds.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Next.js build"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Next.js builds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Next.js builds running in parallel" : {
+      "comment" : "Warning. The number of builds running at the same time.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Next.js build running"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Next.js builds running in parallel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld apps" : {
+      "comment" : "Several apps.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld app"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld apps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld dev servers" : {
+      "comment" : "Several dev servers.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dev server"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dev servers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld idle Claude sessions" : {
+      "comment" : "Warning. The number of Claude Code sessions that have done nothing for a while.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld idle Claude session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld idle Claude sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld processes" : {
+      "comment" : "How many processes a group has.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld process"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld processes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld system services" : {
+      "comment" : "Several macOS services.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld system service"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld system services"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A Claude Code session with its MCP servers, shells and commands. Builds and dev servers it starts are listed on their own." : {
+      "comment" : "Explains a Claude Code session row."
+    },
+    "A Maven or Gradle build or test run in a Java virtual machine." : {
+      "comment" : "Explains a Maven or Gradle build row."
+    },
+    "A Next.js production build. It takes a lot of memory and CPU while it runs and exits when it is done." : {
+      "comment" : "Explains a Next.js build row."
+    },
+    "A build is still running after its session finished" : {
+      "comment" : "Warning: a build started by a Claude Code session that is now idle or closed."
+    },
+    "A command or background process that Vitals does not recognize." : {
+      "comment" : "Explains a row of any other process."
+    },
+    "A dev server is bloated" : {
+      "comment" : "Warning about a dev server whose port is unknown."
+    },
+    "A development server. It caches compiled pages and grows over hours; restarting it frees that memory." : {
+      "comment" : "Explains a dev server row."
+    },
+    "A part of macOS." : {
+      "comment" : "Explains an unknown system service row."
+    },
+    "All good" : {
+      "comment" : "Verdict when nothing is wrong."
+    },
+    "An app together with its helper processes." : {
+      "comment" : "Explains an app row."
+    },
+    "Backs up your files" : {
+      "comment" : "Short role of Time Machine."
+    },
+    "Backs up your files to the Time Machine disk." : {
+      "comment" : "Explains the Time Machine row."
     },
     "Battery" : {
       "comment" : "Popover row label for the battery state."
     },
+    "Bloated" : {
+      "comment" : "Row note: a dev server that grew large over hours."
+    },
     "CPU" : {
-      "comment" : "Popover row label for processor usage."
+      "comment" : "Popover row label for processor usage; also the CPU column of a process list."
+    },
+    "CPU overloaded" : {
+      "comment" : "Verdict when the CPU has had no idle time for a while."
+    },
+    "Camera" : {
+      "comment" : "Name of the camera daemons."
+    },
+    "Camera in use" : {
+      "comment" : "Warning: an app uses the camera."
+    },
+    "Camera on" : {
+      "comment" : "Row note: the camera daemons are busy."
+    },
+    "Cause: %@ · %@" : {
+      "comment" : "Under the verdict: what uses the most memory or CPU, then how much. Example: Cause: 3 Next.js builds · 12 GB."
     },
     "Charged" : {
-      "comment" : "Battery row: on a power adapter and fully charged."
+      "comment" : "Battery state."
     },
     "Charging" : {
-      "comment" : "Battery row: the battery is charging."
+      "comment" : "Battery state."
     },
-    "Collecting…" : {
-      "comment" : "Popover placeholder shown before the first measurement arrives."
+    "Checking your Mac…" : {
+      "comment" : "Shown until the first measurement is ready."
     },
-    "Critical" : {
-      "comment" : "Thermal row: the Mac is critically hot and heavily slowed down."
+    "Claude session · %@" : {
+      "comment" : "Group title. The session's project folder."
+    },
+    "Core Audio" : {
+      "comment" : "Name of the macOS sound daemon."
+    },
+    "Dev server :%@ is bloated" : {
+      "comment" : "Warning. The dev server's port, for example: Dev server :3030 is bloated."
+    },
+    "Dev server · %@" : {
+      "comment" : "Group title. The project folder."
     },
     "Disk" : {
       "comment" : "Popover row label for free space on the startup disk."
     },
-    "Elevated" : {
-      "comment" : "Thermal row: the Mac is somewhat warm."
+    "Disk almost full" : {
+      "comment" : "Warning: the startup disk is almost full."
+    },
+    "Draws every window on screen. Many windows, external displays and animations keep it busy." : {
+      "comment" : "Explains the WindowServer row."
+    },
+    "Draws the screen" : {
+      "comment" : "Short role of WindowServer."
     },
     "Elevated pressure" : {
-      "comment" : "Memory row: macOS reports elevated memory pressure."
+      "comment" : "Memory pressure level."
     },
-    "High" : {
-      "comment" : "Thermal row: the Mac is hot and being slowed down."
+    "Gradle daemon" : {
+      "comment" : "Group title: Gradle's background build process."
+    },
+    "Gradle keeps this Java process warm between builds. It quits on its own after a few idle hours." : {
+      "comment" : "Explains a Gradle daemon row."
+    },
+    "Gradle tests · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Hides the processes" : {
+      "comment" : "VoiceOver hint on an expanded group row."
     },
     "High pressure" : {
-      "comment" : "Memory row: macOS reports critical memory pressure."
+      "comment" : "Memory pressure level."
+    },
+    "Hot, throttled" : {
+      "comment" : "Thermal state: macOS slows the Mac down."
+    },
+    "Idle" : {
+      "comment" : "Row note: a Claude Code session that has done nothing for a while."
+    },
+    "Indexes files for search. It gets busy after many files change and calms down on its own." : {
+      "comment" : "Explains the Spotlight row."
+    },
+    "Indexing" : {
+      "comment" : "Row note: Spotlight keeps indexing."
+    },
+    "It slows the Mac while it works and stops on its own" : {
+      "comment" : "Explanation under the Spotlight warning."
+    },
+    "Java build · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Load %@ on %@ cores" : {
+      "comment" : "CPU row: one-minute load average, then the number of CPU cores. Example: Load 3.4 on 10 cores."
+    },
+    "Mac is hot and being throttled" : {
+      "comment" : "Warning: macOS slows the Mac down to cool it."
+    },
+    "Main CPU user" : {
+      "comment" : "Row note: a cause of the CPU problem."
+    },
+    "Main memory user" : {
+      "comment" : "Row note: a cause of the memory problem."
+    },
+    "Maven build · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Maven tests · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Measures app and file sizes" : {
+      "comment" : "Short role of the Storage services."
     },
     "Memory" : {
-      "comment" : "Popover row label for memory use."
+      "comment" : "Popover row label for memory use; also the memory column of a process list."
     },
-    "Normal" : {
-      "comment" : "Thermal row: the Mac's temperature is normal."
+    "Next.js build · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Next.js dev server · %@" : {
+      "comment" : "Group title. The project folder."
     },
     "Normal pressure" : {
-      "comment" : "Memory row: macOS reports normal memory pressure."
+      "comment" : "Memory pressure level."
+    },
+    "Normal temperature" : {
+      "comment" : "Thermal state."
+    },
+    "Nothing is slowing your Mac down" : {
+      "comment" : "Under the All good verdict."
     },
     "On battery" : {
-      "comment" : "Battery row: running on battery power."
+      "comment" : "Battery state."
+    },
+    "Other issues" : {
+      "comment" : "Popover section title: findings besides the verdict."
+    },
+    "Out of memory, swapping" : {
+      "comment" : "Verdict when memory is full and the Mac swaps."
+    },
+    "PID" : {
+      "comment" : "Column title in a group's process list: the process ID."
+    },
+    "Parallel build" : {
+      "comment" : "Row note: one of several builds at once."
+    },
+    "Plays and records sound" : {
+      "comment" : "Short role of Core Audio."
+    },
+    "Plays and records sound for every app." : {
+      "comment" : "Explains the Core Audio row."
     },
     "Plugged in" : {
-      "comment" : "Battery row: on a power adapter but not charging."
+      "comment" : "Battery state: on power, not charging."
     },
-    "Processes" : {
-      "comment" : "Popover row label for the number of running processes."
+    "Process" : {
+      "comment" : "Column title in a group's process list: the process name."
     },
     "Quit" : {
       "comment" : "Button that quits Vitals."
     },
-    "Swap" : {
-      "comment" : "Popover row label for swap space use."
+    "Quit System Settings to stop it" : {
+      "comment" : "Advice under the Storage scan warning."
+    },
+    "Quit apps you are not using" : {
+      "comment" : "Advice when the cause of a memory or CPU problem is unknown."
+    },
+    "Quit heavy apps or let the Mac cool down" : {
+      "comment" : "Advice under the heat warning."
+    },
+    "Quit the app that uses it if you are not in a call" : {
+      "comment" : "Advice under the camera warning. Vitals cannot tell which app uses the camera."
+    },
+    "Running for %@ · %@" : {
+      "comment" : "Under the warning about a build left running: how long it has run, its memory."
+    },
+    "Runs macOS and cools it down" : {
+      "comment" : "Short role of kernel_task."
+    },
+    "Runs the camera" : {
+      "comment" : "Short role of the camera daemons."
+    },
+    "Runs the camera while an app uses it." : {
+      "comment" : "Explains the camera row."
+    },
+    "Scanning" : {
+      "comment" : "Row note: the Storage pane keeps measuring files."
+    },
+    "Search index" : {
+      "comment" : "Short role of Spotlight."
+    },
+    "Session finished" : {
+      "comment" : "Row note: a build whose Claude Code session is idle or closed."
+    },
+    "Shows the processes" : {
+      "comment" : "VoiceOver hint on a collapsed group row."
+    },
+    "Spotlight" : {
+      "comment" : "Name of the Spotlight indexing processes."
+    },
+    "Spotlight is indexing new files" : {
+      "comment" : "Warning: Spotlight keeps indexing."
+    },
+    "Storage settings" : {
+      "comment" : "Name of the processes behind System Settings › Storage."
+    },
+    "Swap %@ of %@" : {
+      "comment" : "Memory row: swap used, then swap size. Example: Swap 6.3 GB of 8 GB."
+    },
+    "System Settings › Storage is scanning" : {
+      "comment" : "Warning: the Storage pane of System Settings keeps measuring files."
+    },
+    "System Settings › Storage measures apps and files. It can keep scanning for as long as System Settings stays open." : {
+      "comment" : "Explains the Storage settings row."
+    },
+    "The core of macOS. When the Mac is hot it keeps the CPU busy on purpose, so other work slows down while it cools." : {
+      "comment" : "Explains the kernel row."
     },
     "Thermal" : {
       "comment" : "Popover row label for the Mac's thermal state."
     },
+    "They hold %@. Close the ones you no longer need." : {
+      "comment" : "Advice under the idle sessions warning. The sessions' memory together."
+    },
+    "Time Machine" : {
+      "comment" : "Name of the backup daemons."
+    },
+    "Together they use %@. Run them one at a time." : {
+      "comment" : "Advice under the parallel builds warning. The builds' memory together."
+    },
     "Updated %@" : {
-      "comment" : "Popover footer: time of the latest measurement. Example: Updated 10:42:07."
+      "comment" : "Popover footer: when the data was measured. Example: Updated 2 minutes ago."
     },
-    "Vitals" : {
-      "comment" : "App name, used as the menu bar item's accessibility title.",
-      "shouldTranslate" : false
+    "Updated just now" : {
+      "comment" : "Popover footer: the data is current."
     },
-    "load %@" : {
-      "comment" : "CPU row: one-minute load average. Example: load 2.41."
+    "Using resources" : {
+      "comment" : "Popover section title: the groups of processes that use the most memory or CPU."
+    },
+    "Very hot, throttled" : {
+      "comment" : "Thermal state: macOS slows the Mac down a lot."
+    },
+    "Vitals: Mac is slow" : {
+      "comment" : "Menu bar icon for VoiceOver."
+    },
+    "Vitals: all good" : {
+      "comment" : "Menu bar icon for VoiceOver."
+    },
+    "Vitals: checking" : {
+      "comment" : "Menu bar icon for VoiceOver before the first diagnosis."
+    },
+    "Vitals: warning" : {
+      "comment" : "Menu bar icon for VoiceOver."
+    },
+    "Vite dev server · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "Warm" : {
+      "comment" : "Thermal state: slightly elevated."
+    },
+    "WindowServer" : {
+      "comment" : "Name of the macOS process that draws the screen."
+    },
+    "and %lld more" : {
+      "comment" : "Under a process list: how many processes are not shown."
+    },
+    "macOS kernel" : {
+      "comment" : "Name of kernel_task."
+    },
+    "macOS shows only part of the memory of its own processes, so the total is at least this much." : {
+      "comment" : "Note under a group whose memory is a lower bound."
+    },
+    "running for %@" : {
+      "comment" : "How long a build has run."
+    },
+    "session %@" : {
+      "comment" : "Which Claude Code session started a build or server. The session's project folder."
+    },
+    "started by Claude" : {
+      "comment" : "A build, server or command the Claude app started."
+    },
+    "up %@" : {
+      "comment" : "How long a group has run: up 3h 22m."
+    },
+    "webpack dev server · %@" : {
+      "comment" : "Group title. The project folder."
+    },
+    "≥ %@" : {
+      "comment" : "Memory that is at least this much: macOS hides part of it."
     }
   },
   "version" : "1.0"
