@@ -2,26 +2,22 @@ import Foundation
 import Testing
 @testable import VitalsCore
 
-/// Hand-made windows that recreate real incidents. Each folder under `Fixtures/Diagnosis` holds a
-/// `window.json` (snapshots, oldest first) and an `expected.json` with the level and the findings
-/// in order, each naming its groups by root PID.
+/// Windows that recreate real incidents, made by hand or with `vitals-dump --fixture`. Each folder
+/// under `Fixtures/Diagnosis` holds a `window.json` (snapshots, oldest first) and an
+/// `expected.json` (a ``Verdict``): the level and the findings in order, each naming its groups by
+/// root PID. A new folder is picked up without a code change.
 @Suite struct DiagnosisFixtureTests {
-    struct Expected: Decodable {
-        struct ExpectedFinding: Decodable {
-            var kind: Finding.Kind
-            var rootPIDs: [Int32]?
-            var count: Int?
-            var port: UInt16?
-        }
+    static let fixtures: [String] = {
+        guard let folder = Bundle.module.url(forResource: "Diagnosis", withExtension: nil, subdirectory: "Fixtures"),
+              let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path)
+        else { return [] }
+        return names.filter { !$0.hasPrefix(".") }.sorted()
+    }()
 
-        var level: Level
-        var findings: [ExpectedFinding]
+    @Test func findsEveryFixture() {
+        #expect(Self.fixtures.count >= 7)
+        #expect(Self.fixtures.contains("parallel-next-builds"))
     }
-
-    static let fixtures = [
-        "storage-scan-stuck", "parallel-next-builds", "build-after-idle-session", "bloated-dev-server",
-        "camera-in-use", "healthy", "idle-sessions-full-disk-hot",
-    ]
 
     static func load<T: Decodable>(_ type: T.Type, _ fixture: String, _ file: String) throws -> T {
         let url = try #require(Bundle.module.url(
@@ -32,7 +28,7 @@ import Testing
     @Test(arguments: fixtures)
     func producesExpectedFindings(_ fixture: String) throws {
         let snapshots = try Self.load([Snapshot].self, fixture, "window")
-        let expected = try Self.load(Expected.self, fixture, "expected")
+        let expected = try Self.load(Verdict.self, fixture, "expected")
         let window = DiagnosisWindow(snapshots)
         let diagnosis = Diagnostician.diagnose(window)
         let classification = try #require(window.classification)
@@ -128,6 +124,9 @@ import Testing
         #expect(Self.kinds([Self.snapshot(at: 0, memory: memory(.warning, used: full - (1 << 20))),
                             Self.snapshot(at: 30, memory: memory(.warning, used: full))]).contains(.memoryExhausted))
         #expect(Self.kinds([Self.snapshot(at: 0, memory: memory(.critical, used: 0))]).contains(.memoryExhausted))
+        // At normal pressure, growing swap is routine paging, not exhaustion.
+        #expect(!Self.kinds([Self.snapshot(at: 0, memory: memory(.normal, used: full - (1 << 20))),
+                             Self.snapshot(at: 30, memory: memory(.normal, used: full))]).contains(.memoryExhausted))
     }
 
     @Test func memoryCauseIsTheLargestGroup() throws {
@@ -152,6 +151,23 @@ import Testing
         let exited = [Self.snapshot(at: 0, sessionCPU: 30), Self.snapshot(at: 10, withSession: false)]
         #expect(Self.kinds(exited).contains(.orphanedBuild))
         #expect(!Self.kinds([Self.snapshot(at: 10, withSession: false)]).contains(.orphanedBuild))
+    }
+
+    @Test func buildIsOrphanedOnlyAfterItsSessionIdledWhileItRan() {
+        // The session sits quiet for 5 minutes, then starts a build: it is working, not finished.
+        let snapshots = (0...20).map { step -> Snapshot in
+            let seconds = Double(step) * 30
+            var snapshot = Self.snapshot(at: seconds, sessionCPU: 0.2)
+            if seconds < 300 {
+                snapshot.processes.removeAll { $0.pid == Self.build }
+            } else if let index = snapshot.processes.firstIndex(where: { $0.pid == Self.build }) {
+                snapshot.processes[index].startTime = Self.start.addingTimeInterval(300)
+            }
+            return snapshot
+        }
+        #expect(!Self.kinds(Array(snapshots[...10])).contains(.orphanedBuild), "the build has just started")
+        #expect(!Self.kinds(Array(snapshots[...19])).contains(.orphanedBuild), "4.5 minutes into the build")
+        #expect(Self.kinds(snapshots).contains(.orphanedBuild), "idle for the build's first 5 minutes")
     }
 
     @Test func gradleDaemonIsNeverOrphaned() {

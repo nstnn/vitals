@@ -609,6 +609,9 @@
     "Runs the camera while an app uses it." : {
       "comment" : "Explains the camera row."
     },
+    "Save Recording" : {
+      "comment" : "Settings menu, shown while Option is held: save the last minutes of measurements and the verdict shown, to report a wrong verdict."
+    },
     "Scanning" : {
       "comment" : "Row note: the Storage pane keeps measuring files."
     },
@@ -689,6 +692,9 @@
     },
     "Very hot, throttled" : {
       "comment" : "Thermal state: macOS slows the Mac down a lot."
+    },
+    "Vitals could not save the recording." : {
+      "comment" : "Alert title when Save Recording fails. The error follows."
     },
     "Vitals: Mac is slow" : {
       "comment" : "Menu bar icon for VoiceOver."

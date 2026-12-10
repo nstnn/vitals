@@ -41,7 +41,7 @@ struct VitalsApp: App {
             }
         }
         #endif
-        return Monitor()
+        return Monitor(diagnosisLog: DiagnosisLog())
     }
 
     #if DEBUG

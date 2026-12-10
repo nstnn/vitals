@@ -34,10 +34,14 @@ public enum Diagnostician {
 
     // MARK: - Critical
 
+    /// Critical pressure, or swap nearly full and growing while the kernel reports elevated
+    /// pressure. macOS sizes the swap total to its use, so "nearly full" holds whenever swap is in
+    /// use; at normal pressure some swapping is routine, and alone it turned the icon red several
+    /// times an hour with plenty of memory free.
     static func memoryExhausted(_ context: Context) -> [Finding] {
         guard let memory = context.snapshot.memory else { return [] }
         var exhausted = memory.pressure == .critical
-        if !exhausted, let swap = memory.swap, swap.totalBytes > 0,
+        if !exhausted, memory.pressure != .normal, let swap = memory.swap, swap.totalBytes > 0,
            Double(swap.usedBytes) / Double(swap.totalBytes) > context.thresholds.swapUsedFraction,
            let earlier = context.window.recent(context.thresholds.swapGrowthWindow).first,
            earlier.date < context.snapshot.date, let before = earlier.memory {
@@ -82,18 +86,24 @@ public enum Diagnostician {
             bytes: builds.reduce(0) { $0 + $1.memoryBytes })]
     }
 
-    /// Builds and test runs whose session is idle or has exited. A Gradle daemon outlives its
-    /// builds by design, so it does not count.
+    /// Builds and test runs whose session has exited, or has stayed idle while they ran. A Gradle
+    /// daemon outlives its builds by design, so it does not count.
+    ///
+    /// The idle time must fall within the build's run: a Claude Code session uses almost no CPU
+    /// while it waits for an answer, so a session that just started a build after a quiet spell
+    /// looked idle, and its new build orphaned.
     static func orphanedBuilds(_ context: Context) -> [Finding] {
         context.groups
             .filter { $0.kind == .nextBuild || ($0.kind == .jvmBuild && $0.jvmTool != .gradle) }
             .compactMap { build in
                 guard let session = build.owningSessionID ?? context.window.owningSession(of: build.id) else { return nil }
+                let age = context.snapshot.date.timeIntervalSince(build.startTime)
                 let finished = context.group(id: session) == nil
-                guard finished || isIdle(session, context) else { return nil }
+                guard finished || (age >= context.thresholds.sessionIdleDuration && isIdle(session, context))
+                else { return nil }
                 return Finding(
                     kind: .orphanedBuild, level: .warning, groupIDs: [build.id], bytes: build.memoryBytes,
-                    cpuPercent: build.cpuPercent, duration: context.snapshot.date.timeIntervalSince(build.startTime))
+                    cpuPercent: build.cpuPercent, duration: age)
             }
     }
 

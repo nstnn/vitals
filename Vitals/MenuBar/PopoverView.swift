@@ -60,7 +60,7 @@ struct PopoverView: View {
                 .padding(16)
             }
             Divider()
-            FooterView(date: monitor.snapshot?.date, loginItem: loginItem)
+            FooterView(monitor: monitor, loginItem: loginItem)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
         }
@@ -144,12 +144,12 @@ struct WarningsView: View {
 
 /// When the data was measured, the settings menu, and Quit.
 struct FooterView: View {
-    let date: Date?
+    let monitor: Monitor
     let loginItem: LoginItem
 
     var body: some View {
         HStack {
-            if let date {
+            if let date = monitor.snapshot?.date {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     Text(verbatim: Self.updated(date, now: context.date))
                         .font(.caption)
@@ -157,7 +157,7 @@ struct FooterView: View {
                 }
             }
             Spacer()
-            SettingsMenu(loginItem: loginItem)
+            SettingsMenu(monitor: monitor, loginItem: loginItem)
             Button {
                 NSApplication.shared.terminate(nil)
             } label: {
@@ -178,8 +178,11 @@ struct FooterView: View {
     }
 }
 
-/// The ⚙ menu: launch at login and the action log.
+/// The ⚙ menu: launch at login and the action log. Holding Option turns Show Action Log into
+/// Save Recording, which saves the recent measurements and the verdict, so a wrong verdict can
+/// become a test.
 struct SettingsMenu: View {
+    let monitor: Monitor
     let loginItem: LoginItem
 
     var body: some View {
@@ -201,6 +204,13 @@ struct SettingsMenu: View {
                 Text("Show Action Log", comment: "Settings menu: open the list of processes Vitals stopped and apps it quit.")
             }
             .disabled(!FileManager.default.fileExists(atPath: ActionLog.defaultURL.path))
+            .modifierKeyAlternate(.option) {
+                Button {
+                    saveRecording()
+                } label: {
+                    Text("Save Recording", comment: "Settings menu, shown while Option is held: save the last minutes of measurements and the verdict shown, to report a wrong verdict.")
+                }
+            }
         } label: {
             Image(systemName: "gearshape")
                 .accessibilityLabel(Text("Settings", comment: "The settings menu button in the popover footer."))
@@ -209,6 +219,24 @@ struct SettingsMenu: View {
         .buttonStyle(.borderless)
         .menuIndicator(.hidden)
         .fixedSize()
+    }
+
+    /// Writes the recording off the main thread, then shows its folder in Finder.
+    private func saveRecording() {
+        guard let recording = monitor.recording() else { return }
+        Task {
+            do {
+                let folder = try await Task.detached { try recording.write() }.value
+                NSWorkspace.shared.activateFileViewerSelecting([folder])
+            } catch {
+                let alert = NSAlert()
+                alert.alertStyle = .warning
+                alert.messageText = String(localized: "Vitals could not save the recording.",
+                                           comment: "Alert title when Save Recording fails. The error follows.")
+                alert.informativeText = error.localizedDescription
+                alert.runModal()
+            }
+        }
     }
 }
 

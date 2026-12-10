@@ -25,10 +25,15 @@ public final class Monitor {
     public let interval: Duration
     public let processInterval: Duration
     public let thresholds: Thresholds
+    /// Where changes of the shown findings are written; `nil` writes nothing.
+    public let diagnosisLog: DiagnosisLog?
 
     @ObservationIgnored private let sampler: Sampler
     @ObservationIgnored private var window: DiagnosisWindow
+    @ObservationIgnored private var recorder: Recorder
     @ObservationIgnored private var hysteresis: Hysteresis
+    /// The finding IDs of the last line in `diagnosisLog`.
+    @ObservationIgnored private var loggedFindings: [String]?
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var lastSampleStart: ContinuousClock.Instant?
     @ObservationIgnored private var lastProcessScan: ContinuousClock.Instant?
@@ -41,13 +46,16 @@ public final class Monitor {
         interval: Duration = .seconds(3),
         processInterval: Duration = .seconds(10),
         options: Sampler.Options = .classifying(),
-        thresholds: Thresholds = .default
+        thresholds: Thresholds = .default,
+        diagnosisLog: DiagnosisLog? = nil
     ) {
         self.interval = interval
         self.processInterval = processInterval
         self.thresholds = thresholds
+        self.diagnosisLog = diagnosisLog
         self.sampler = Sampler(options: options)
         self.window = DiagnosisWindow(duration: thresholds.longestDuration + 60)
+        self.recorder = Recorder(duration: thresholds.longestDuration + 60)
         self.hysteresis = Hysteresis(thresholds)
         self.actions = ActionRunner()
         // Scan again at once, so a stopped group leaves the list.
@@ -61,7 +69,10 @@ public final class Monitor {
         self.init(thresholds: thresholds)
         isReplay = true
         actions.isEnabled = false
-        for snapshot in snapshots { window.append(snapshot) }
+        for snapshot in snapshots {
+            window.append(snapshot)
+            recorder.append(snapshot)
+        }
         guard let snapshot = window.latest, let classification = window.classification else { return }
         publish(snapshot, classification, Diagnostician.diagnose(window, thresholds: thresholds))
     }
@@ -84,6 +95,8 @@ public final class Monitor {
             }
         }
         observeSystemEvents()
+        diagnosisLog?.appendStart()
+        loggedFindings = nil
     }
 
     public func stop() {
@@ -118,7 +131,26 @@ public final class Monitor {
         let classification = scanning || self.classification?.groups.isEmpty != false
             ? Classifier.classify(snapshot) : self.classification!
         window.append(snapshot, classification: classification)
-        publish(snapshot, classification, hysteresis.update(Diagnostician.diagnose(window, thresholds: thresholds)))
+        recorder.append(snapshot)
+        let diagnosis = hysteresis.update(Diagnostician.diagnose(window, thresholds: thresholds))
+        publish(snapshot, classification, diagnosis)
+        log(diagnosis, classification, snapshot)
+    }
+
+    /// The recent snapshots and the verdict shown for them, to save when a verdict looks wrong.
+    /// `nil` before the first sample.
+    public func recording() -> Recording? {
+        guard !recorder.snapshots.isEmpty else { return nil }
+        return Recording(snapshots: recorder.snapshots, shown: Verdict(diagnosis, classification: classification))
+    }
+
+    /// Writes a line when the shown findings change, not when only their values do.
+    private func log(_ diagnosis: Diagnosis, _ classification: Classification, _ snapshot: Snapshot) {
+        guard let diagnosisLog else { return }
+        let ids = diagnosis.findings.map(\.id)
+        guard ids != loggedFindings else { return }
+        loggedFindings = ids
+        diagnosisLog.append(diagnosis, classification: classification, snapshot: snapshot)
     }
 
     private func publish(_ snapshot: Snapshot, _ classification: Classification, _ diagnosis: Diagnosis) {

@@ -18,20 +18,7 @@ public struct ActionLog: Sendable {
     }
 
     public func append(_ entry: Entry) {
-        let data = Data((entry.line + "\n").utf8)
-        do {
-            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            if !FileManager.default.fileExists(atPath: url.path) {
-                try data.write(to: url)
-                return
-            }
-            let handle = try FileHandle(forWritingTo: url)
-            defer { try? handle.close() }
-            try handle.seekToEnd()
-            try handle.write(contentsOf: data)
-        } catch {
-            FileHandle.standardError.write(Data("Vitals could not write the action log: \(error)\n".utf8))
-        }
+        LogFile.append(entry.line, to: url)
     }
 
     public struct Entry: Sendable, Hashable {

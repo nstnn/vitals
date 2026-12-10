@@ -41,9 +41,15 @@ public struct DiagnosisWindow: Sendable {
     public mutating func append(_ snapshot: Snapshot, classification: Classification? = nil) {
         let classification = classification ?? Classifier.classify(snapshot)
         var groups: [String: GroupSummary] = [:]
-        for group in classification.groups {
-            groups[group.id] = GroupSummary(
-                kind: group.kind, cpuPercent: group.cpuPercent, owningSessionID: group.owningSessionID)
+        if let last = entries.last, classification == self.classification {
+            // Between process scans the groups repeat: share the previous entry's storage instead
+            // of keeping a copy per sample, which cost about 10 MB over the window.
+            groups = last.groups
+        } else {
+            for group in classification.groups {
+                groups[group.id] = GroupSummary(
+                    kind: group.kind, cpuPercent: group.cpuPercent, owningSessionID: group.owningSessionID)
+            }
         }
         entries.append(Entry(date: snapshot.date, memory: snapshot.memory, cpu: snapshot.cpu, groups: groups))
         latest = snapshot
