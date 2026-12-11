@@ -37,6 +37,7 @@ struct PopoverView: View {
                         }
                         .padding(10)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                        .overlayScroller()
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .frame(height: min(contentHeight, maxScrollHeight))

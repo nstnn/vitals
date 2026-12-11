@@ -160,8 +160,10 @@ struct ResourceUserDetails: View {
             }
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 2) {
                 GridRow {
+                    // Takes the spare width, so the number columns end at the same edge in every group.
                     Text("Process")
-                    Text("PID")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text("PID").gridColumnAlignment(.trailing)
                     Text("Memory").gridColumnAlignment(.trailing)
                     Text("CPU").gridColumnAlignment(.trailing)
                 }
