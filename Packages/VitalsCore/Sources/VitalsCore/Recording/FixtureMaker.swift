@@ -140,6 +140,7 @@ struct Scrubber {
             process.executablePath = process.executablePath.map { text($0) }
             process.workingDirectory = process.workingDirectory.map { text($0) }
             process.arguments = process.arguments.map { arguments($0) }
+            process.sessionTitle = process.sessionTitle.map { redact($0) }
             return process
         }
         return copy

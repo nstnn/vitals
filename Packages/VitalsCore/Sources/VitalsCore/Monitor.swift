@@ -19,18 +19,24 @@ public final class Monitor {
     public private(set) var overview: Overview?
     /// Stop and Quit actions the user confirmed, and how they went.
     public let actions: ActionRunner
-    /// Set while someone looks at the data, such as while the popover is open: the process list
-    /// is then scanned every `interval`, so the list stays current.
-    @ObservationIgnored public var isWatched = false
+    /// The places that show live data right now. While there is one, the process list is scanned
+    /// every `interval`, so the list stays current.
+    @ObservationIgnored public var viewers: Set<Viewer> = []
+    public var isWatched: Bool { !viewers.isEmpty }
     public let interval: Duration
     public let processInterval: Duration
     public let thresholds: Thresholds
     /// Where changes of the shown findings are written; `nil` writes nothing.
     public let diagnosisLog: DiagnosisLog?
+    /// Where a point per minute is kept; `nil` keeps no history.
+    public let history: HistoryStore?
+    /// The newest point given to `history`, so an open chart can grow.
+    public private(set) var latestHistoryPoint: HistoryPoint?
 
     @ObservationIgnored private let sampler: Sampler
     @ObservationIgnored private var window: DiagnosisWindow
     @ObservationIgnored private var recorder: Recorder
+    @ObservationIgnored private var historyMaker = HistoryMaker()
     @ObservationIgnored private var hysteresis: Hysteresis
     /// The finding IDs of the last line in `diagnosisLog`.
     @ObservationIgnored private var loggedFindings: [String]?
@@ -47,12 +53,14 @@ public final class Monitor {
         processInterval: Duration = .seconds(10),
         options: Sampler.Options = .classifying(),
         thresholds: Thresholds = .default,
-        diagnosisLog: DiagnosisLog? = nil
+        diagnosisLog: DiagnosisLog? = nil,
+        history: HistoryStore? = nil
     ) {
         self.interval = interval
         self.processInterval = processInterval
         self.thresholds = thresholds
         self.diagnosisLog = diagnosisLog
+        self.history = history
         self.sampler = Sampler(options: options)
         self.window = DiagnosisWindow(duration: thresholds.longestDuration + 60)
         self.recorder = Recorder(duration: thresholds.longestDuration + 60)
@@ -64,9 +72,10 @@ public final class Monitor {
 
     /// A monitor that shows a recorded window, such as a diagnosis fixture, instead of this Mac.
     /// It diagnoses the whole window at once, without hysteresis, and never samples. Actions are
-    /// off: the recording's pids and apps are not this Mac's.
-    public convenience init(replaying snapshots: [Snapshot], thresholds: Thresholds = .default) {
-        self.init(thresholds: thresholds)
+    /// off: the recording's pids and apps are not this Mac's. `history` is only shown, never
+    /// written.
+    public convenience init(replaying snapshots: [Snapshot], thresholds: Thresholds = .default, history: HistoryStore? = nil) {
+        self.init(thresholds: thresholds, history: history)
         isReplay = true
         actions.isEnabled = false
         for snapshot in snapshots {
@@ -78,9 +87,9 @@ public final class Monitor {
     }
 
     /// Replays a JSON array of snapshots, oldest first, such as a fixture's `window.json`.
-    public convenience init(replayingContentsOf url: URL, thresholds: Thresholds = .default) throws {
+    public convenience init(replayingContentsOf url: URL, thresholds: Thresholds = .default, history: HistoryStore? = nil) throws {
         let snapshots = try Snapshot.jsonDecoder().decode([Snapshot].self, from: Data(contentsOf: url))
-        self.init(replaying: snapshots, thresholds: thresholds)
+        self.init(replaying: snapshots, thresholds: thresholds, history: history)
     }
 
     public var isRunning: Bool { loop != nil }
@@ -135,6 +144,15 @@ public final class Monitor {
         let diagnosis = hysteresis.update(Diagnostician.diagnose(window, thresholds: thresholds))
         publish(snapshot, classification, diagnosis)
         log(diagnosis, classification, snapshot)
+        if let history, let point = historyMaker.add(snapshot, classification: classification, diagnosis: diagnosis) {
+            latestHistoryPoint = point
+            Task { await history.append(point) }
+        }
+    }
+
+    /// Somewhere that shows live data.
+    public enum Viewer: Sendable {
+        case popover, window
     }
 
     /// The recent snapshots and the verdict shown for them, to save when a verdict looks wrong.

@@ -102,8 +102,25 @@ public struct Overview: Sendable, Hashable {
         // `classification.groups` is sorted by memory, so `others` keeps that order.
         let listed = flagged + others.filter { shown.contains($0.id) }
 
+        return describe(listed, snapshot: snapshot, classification: classification, findings: findings, context: context)
+    }
+
+    /// Every group with memory or CPU use, largest memory first, for the details window. The
+    /// popover's shorter list is ``resourceUsers``.
+    public static func everyUser(
+        snapshot: Snapshot, classification: Classification, diagnosis: Diagnosis, context: ActionContext = .current
+    ) -> [ResourceUser] {
+        describe(
+            classification.groups.filter { $0.memoryBytes > 0 || ($0.cpuPercent ?? 0) > 0 },
+            snapshot: snapshot, classification: classification, findings: diagnosis.findings, context: context)
+    }
+
+    private static func describe(
+        _ groups: [ProcessGroup], snapshot: Snapshot, classification: Classification, findings: [Finding],
+        context: ActionContext
+    ) -> [ResourceUser] {
         let processes = Dictionary(snapshot.processes.map { ($0.pid, $0) }, uniquingKeysWith: { first, _ in first })
-        return listed.map { group in
+        return groups.map { group in
             ResourceUser(
                 group: group,
                 action: processes[group.rootPID].flatMap { ActionPolicy.action(for: group, root: $0, context: context) },

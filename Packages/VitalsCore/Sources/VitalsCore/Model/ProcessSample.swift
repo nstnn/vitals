@@ -33,6 +33,8 @@ public struct ProcessSample: Codable, Sendable, Hashable, Identifiable {
     public var workingDirectory: String?
     /// TCP ports the process listens on, sorted. Empty when it listens on none.
     public var listeningPorts: [UInt16]?
+    /// The name of the Claude Code session this process runs; see ``ClaudeSessionCollector``.
+    public var sessionTitle: String?
 
     public init(
         pid: Int32,
@@ -47,7 +49,8 @@ public struct ProcessSample: Codable, Sendable, Hashable, Identifiable {
         cpuPercent: Double? = nil,
         arguments: [String]? = nil,
         workingDirectory: String? = nil,
-        listeningPorts: [UInt16]? = nil
+        listeningPorts: [UInt16]? = nil,
+        sessionTitle: String? = nil
     ) {
         self.pid = pid
         self.parentPID = parentPID
@@ -62,6 +65,7 @@ public struct ProcessSample: Codable, Sendable, Hashable, Identifiable {
         self.arguments = arguments
         self.workingDirectory = workingDirectory
         self.listeningPorts = listeningPorts
+        self.sessionTitle = sessionTitle
     }
 
     public var id: Int32 { pid }

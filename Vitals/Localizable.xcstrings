@@ -16,6 +16,9 @@
     "%@ did not quit" : {
       "comment" : "Status after a forced quit. The app's name."
     },
+    "%@ free" : {
+      "comment" : "Under a past disk problem: the free space then."
+    },
     "%@ free. A full disk also slows swapping." : {
       "comment" : "Under the disk warning. The free space."
     },
@@ -373,6 +376,9 @@
     "CPU" : {
       "comment" : "Popover row label for processor usage; also the CPU column of a process list."
     },
+    "CPU in use" : {
+      "comment" : "Chart title: share of all cores in use."
+    },
     "CPU overloaded" : {
       "comment" : "Verdict when the CPU has had no idle time for a while."
     },
@@ -401,10 +407,13 @@
       "comment" : "Shown until the first measurement is ready."
     },
     "Claude session · %@" : {
-      "comment" : "Group title. The session's project folder."
+      "comment" : "Group title. The session's name, or its project folder."
     },
     "Core Audio" : {
       "comment" : "Name of the macOS sound daemon."
+    },
+    "Details" : {
+      "comment" : "Popover footer button: open the window with the history and every process group."
     },
     "Dev server :%@ is bloated" : {
       "comment" : "Warning. The dev server's port, for example: Dev server :3030 is bloated."
@@ -483,6 +492,9 @@
     "High pressure" : {
       "comment" : "Memory pressure level."
     },
+    "History" : {
+      "comment" : "Details window tab: charts and past problems."
+    },
     "Hot, throttled" : {
       "comment" : "Thermal state: macOS slows the Mac down."
     },
@@ -506,6 +518,18 @@
     },
     "Java build · %@" : {
       "comment" : "Group title. The project folder."
+    },
+    "Largest first" : {
+      "comment" : "Section title over the list of every group, sorted by memory."
+    },
+    "Last 24 Hours" : {
+      "comment" : "History range."
+    },
+    "Last 7 Days" : {
+      "comment" : "History range."
+    },
+    "Last Hour" : {
+      "comment" : "History range."
     },
     "Launch at Login" : {
       "comment" : "Settings menu: start Vitals when you log in."
@@ -534,11 +558,29 @@
     "Memory" : {
       "comment" : "Popover row label for memory use; also the memory column of a process list."
     },
+    "Memory used" : {
+      "comment" : "Chart title: share of memory used."
+    },
+    "Most CPU" : {
+      "comment" : "Label: the group that used the most CPU."
+    },
+    "Most memory" : {
+      "comment" : "Label: the group that used the most memory."
+    },
+    "Name, folder or PID" : {
+      "comment" : "Search field over the list of groups."
+    },
     "Next.js build · %@" : {
       "comment" : "Group title. The project folder."
     },
     "Next.js dev server · %@" : {
       "comment" : "Group title. The project folder."
+    },
+    "No history yet" : {
+      "comment" : "Shown when nothing was measured in the range."
+    },
+    "None in this time" : {
+      "comment" : "Under the Problems heading when Vitals showed no problem in the range."
     },
     "Normal pressure" : {
       "comment" : "Memory pressure level."
@@ -558,6 +600,9 @@
     "Out of memory, swapping" : {
       "comment" : "Verdict when memory is full and the Mac swaps."
     },
+    "peak %@" : {
+      "comment" : "Beside the average CPU use at the pointed time: the highest."
+    },
     "PID" : {
       "comment" : "Column title in a group's process list: the process ID."
     },
@@ -572,6 +617,9 @@
     },
     "Plugged in" : {
       "comment" : "Battery state: on power, not charging."
+    },
+    "Problems" : {
+      "comment" : "Section title: what Vitals reported in the range."
     },
     "Process" : {
       "comment" : "Column title in a group's process list: the process name."
@@ -596,6 +644,12 @@
     },
     "Quitting…" : {
       "comment" : "Status while Vitals waits up to 5 seconds for an app to quit."
+    },
+    "Range" : {
+      "comment" : "Label of the history range picker, for VoiceOver."
+    },
+    "Right Now" : {
+      "comment" : "Details window tab: every running group."
     },
     "Running for %@ · %@" : {
       "comment" : "Under the warning about a build left running: how long it has run, its memory."
@@ -624,6 +678,32 @@
     "Settings" : {
       "comment" : "The settings menu button in the popover footer."
     },
+    "Show %lld more" : {
+      "comment" : "Button under the list of past problems."
+    },
+    "Show %lld small groups" : {
+      "comment" : "Button under the list of groups: also list those that use little memory and CPU.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld small group"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld small groups"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Show Action Log" : {
       "comment" : "Settings menu: open the list of processes Vitals stopped and apps it quit."
     },
@@ -635,6 +715,9 @@
     },
     "Spotlight is indexing new files" : {
       "comment" : "Warning: Spotlight keeps indexing."
+    },
+    "Status" : {
+      "comment" : "Label of the strip that shows when Vitals was green, yellow or red."
     },
     "Stop" : {
       "comment" : "Button on a row: stop the group's processes. Asks first."
@@ -653,6 +736,9 @@
     },
     "Swap %@ of %@" : {
       "comment" : "Memory row: swap used, then swap size. Example: Swap 6.3 GB of 8 GB."
+    },
+    "Swap used" : {
+      "comment" : "Chart title."
     },
     "System Settings › Storage is scanning" : {
       "comment" : "Warning: the Storage pane of System Settings keeps measuring files."
@@ -675,6 +761,9 @@
     "They hold %@. Close the ones you no longer need." : {
       "comment" : "Advice under the idle sessions warning. The sessions' memory together."
     },
+    "Time" : {
+      "comment" : "Name of a chart's time axis, for VoiceOver."
+    },
     "Time Machine" : {
       "comment" : "Name of the backup daemons."
     },
@@ -693,8 +782,17 @@
     "Very hot, throttled" : {
       "comment" : "Thermal state: macOS slows the Mac down a lot."
     },
+    "View" : {
+      "comment" : "Label of the details window's tab picker, for VoiceOver."
+    },
+    "Vitals adds a point every minute while it runs and keeps them for 7 days on this Mac." : {
+      "comment" : "Under No history yet."
+    },
     "Vitals could not save the recording." : {
       "comment" : "Alert title when Save Recording fails. The error follows."
+    },
+    "Vitals Details" : {
+      "comment" : "Title of the details window."
     },
     "Vitals: Mac is slow" : {
       "comment" : "Menu bar icon for VoiceOver."
@@ -742,7 +840,7 @@
       "comment" : "How long a build has run."
     },
     "session %@" : {
-      "comment" : "Which Claude Code session started a build or server. The session's project folder."
+      "comment" : "Which Claude Code session started a build or server. The session's name, or its project folder."
     },
     "started by Claude" : {
       "comment" : "A build, server or command the Claude app started."

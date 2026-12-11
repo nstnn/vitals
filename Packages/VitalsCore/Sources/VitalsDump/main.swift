@@ -207,7 +207,7 @@ func groupReport(_ classification: Classification, snapshot: Snapshot, listsMemb
         let age = Duration.seconds(Date().timeIntervalSince(group.startTime))
             .formatted(.units(allowed: [.days, .hours, .minutes], width: .narrow, maximumUnitCount: 2))
         details.append("up \(age)")
-        lines.append(pad("\(index + 1)", 5) + pad(group.kind.rawValue, 15) + pad(String(group.name.prefix(27)), 28)
+        lines.append(pad("\(index + 1)", 5) + pad(group.kind.rawValue, 15) + pad(String((group.title ?? group.name).prefix(27)), 28)
             + pad("\(group.processCount)", 7) + pad(memory, 11) + pad(cpu, 8) + details.joined(separator: " · "))
         if listsMembers {
             for pid in group.pids {

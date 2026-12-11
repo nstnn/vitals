@@ -67,7 +67,7 @@ struct PopoverView: View {
         }
         .frame(width: 380)
         .onAppear {
-            monitor.isWatched = true
+            monitor.viewers.insert(.popover)
             monitor.refresh()
             loginItem.refresh()
             #if DEBUG
@@ -85,7 +85,7 @@ struct PopoverView: View {
             #endif
         }
         .onDisappear {
-            monitor.isWatched = false
+            monitor.viewers.remove(.popover)
             // A question or outcome from an earlier look would be out of date next time.
             pending = nil
             monitor.actions.dismissFinished()
@@ -143,10 +143,11 @@ struct WarningsView: View {
     }
 }
 
-/// When the data was measured, the settings menu, and Quit.
+/// When the data was measured, the details window, the settings menu, and Quit.
 struct FooterView: View {
     let monitor: Monitor
     let loginItem: LoginItem
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         HStack {
@@ -158,6 +159,13 @@ struct FooterView: View {
                 }
             }
             Spacer()
+            Button {
+                openWindow(id: DetailsView.windowID)
+                // A menu bar app is not active on its own, and its window would open behind others.
+                NSApp.activate()
+            } label: {
+                Text("Details", comment: "Popover footer button: open the window with the history and every process group.")
+            }
             SettingsMenu(monitor: monitor, loginItem: loginItem)
             Button {
                 NSApplication.shared.terminate(nil)
