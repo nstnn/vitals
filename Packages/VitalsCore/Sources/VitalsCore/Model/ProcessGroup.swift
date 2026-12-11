@@ -28,6 +28,9 @@ public struct ProcessGroup: Codable, Sendable, Hashable, Identifiable {
     /// A plain label from the data: the project folder for sessions, builds and servers, the app
     /// name, or the process name. The interface combines it with the kind.
     public var name: String
+    /// What the user calls a Claude Code session, when it has a name. Shown on screen only: logs
+    /// and history keep ``name``, because a title can say what the work is about.
+    public var title: String?
     /// The process the group is anchored at: the session's `claude`, the build's or server's
     /// first process, the app's main executable, or the shell command.
     public var rootPID: Int32
@@ -63,6 +66,7 @@ public struct ProcessGroup: Codable, Sendable, Hashable, Identifiable {
         id: String,
         kind: Kind,
         name: String,
+        title: String? = nil,
         rootPID: Int32,
         pids: [Int32],
         startTime: Date,
@@ -82,6 +86,7 @@ public struct ProcessGroup: Codable, Sendable, Hashable, Identifiable {
         self.id = id
         self.kind = kind
         self.name = name
+        self.title = title
         self.rootPID = rootPID
         self.pids = pids
         self.startTime = startTime

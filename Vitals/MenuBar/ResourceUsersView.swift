@@ -5,24 +5,36 @@ import VitalsCore
 /// The groups worth a look. A row expands to explain the group and list its processes, and
 /// offers Stop or Quit where Vitals may act.
 struct ResourceUsersView: View {
+    var title: LocalizedStringKey = "Using resources"
     let users: [ResourceUser]
     let actions: ActionRunner
     @Binding var expanded: Set<String>
     @Binding var pending: PendingAction?
 
+    /// For the details window, which can list hundreds of groups. The popover measures its content's
+    /// height, which a lazy stack only estimates.
+    var isLazy = false
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            SectionHeader(title: "Using resources")
-            ForEach(users) { user in
-                ResourceUserRow(
-                    user: user,
-                    actions: actions,
-                    isExpanded: Binding(
-                        get: { expanded.contains(user.id) },
-                        set: { if $0 { expanded.insert(user.id) } else { expanded.remove(user.id) } }),
-                    pending: $pending)
-                .id(user.id)
-            }
+        if isLazy {
+            LazyVStack(alignment: .leading, spacing: 2) { rows }
+        } else {
+            VStack(alignment: .leading, spacing: 2) { rows }
+        }
+    }
+
+    @ViewBuilder
+    private var rows: some View {
+        SectionHeader(title: title)
+        ForEach(users) { user in
+            ResourceUserRow(
+                user: user,
+                actions: actions,
+                isExpanded: Binding(
+                    get: { expanded.contains(user.id) },
+                    set: { if $0 { expanded.insert(user.id) } else { expanded.remove(user.id) } }),
+                pending: $pending)
+            .id(user.id)
         }
     }
 }

@@ -13,6 +13,9 @@ public actor Sampler {
         public var readsCommandLine: @Sendable (ProcessSample) -> Bool
         /// Processes whose listening ports are read, again on every scan.
         public var readsListeningPorts: @Sendable (ProcessSample) -> Bool
+        /// The name of the Claude Code session a process runs. Asked on every scan, because the user
+        /// can rename a session, and only for processes whose command line is read.
+        public var sessionTitle: @Sendable (ProcessSample) -> String?
         /// How long a disk reading is reused. Reading the disk costs more than everything else.
         public var diskInterval: Duration
 
@@ -21,12 +24,14 @@ public actor Sampler {
             usesProcessStatusTool: Bool = true,
             readsCommandLine: @escaping @Sendable (ProcessSample) -> Bool = { _ in false },
             readsListeningPorts: @escaping @Sendable (ProcessSample) -> Bool = { _ in false },
+            sessionTitle: @escaping @Sendable (ProcessSample) -> String? = { _ in nil },
             diskInterval: Duration = .seconds(60)
         ) {
             self.includesProcesses = includesProcesses
             self.usesProcessStatusTool = usesProcessStatusTool
             self.readsCommandLine = readsCommandLine
             self.readsListeningPorts = readsListeningPorts
+            self.sessionTitle = sessionTitle
             self.diskInterval = diskInterval
         }
     }
@@ -123,6 +128,7 @@ public actor Sampler {
                 liveCommandLines[commandKey] = commandLine
                 process.arguments = commandLine.arguments
                 process.workingDirectory = commandLine.workingDirectory
+                process.sessionTitle = options.sessionTitle(process)
             }
             if options.readsListeningPorts(process) {
                 process.listeningPorts = PortCollector.listeningTCPPorts(pid: process.pid)

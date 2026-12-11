@@ -71,7 +71,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
     ) async {
         await MainActor.run {
-            if !monitor.isWatched { StatusItem.openPopover() }
+            if !monitor.viewers.contains(.popover) { StatusItem.openPopover() }
         }
     }
 }

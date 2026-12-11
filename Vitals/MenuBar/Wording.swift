@@ -96,11 +96,36 @@ enum Wording {
 
     /// The groups behind a finding: one group's title, or how many of one kind.
     static func cause(_ groups: [ProcessGroup]) -> String? {
-        guard let first = groups.first else { return nil }
-        if groups.count == 1 { return title(first) }
-        if groups.allSatisfy({ $0.kind == first.kind }) { return count(groups.count, of: first.kind) }
-        return String(localized: "\(title(first)) and \(groups.count - 1) more",
+        cause(titles: groups.map(title), kinds: groups.map(\.kind), count: groups.count)
+    }
+
+    /// `titles` and `kinds` may hold only the first few of `count` groups.
+    private static func cause(titles: [String], kinds: [ProcessGroup.Kind], count: Int) -> String? {
+        guard let first = titles.first, let kind = kinds.first else { return nil }
+        if count == 1 { return first }
+        if kinds.allSatisfy({ $0 == kind }) { return self.count(count, of: kind) }
+        return String(localized: "\(first) and \(count - 1) more",
                       comment: "Cause made of several kinds of groups: the largest, then how many others.")
+    }
+
+    /// The line under a past problem: its cause and size, without advice that no longer applies.
+    static func pastDetail(_ shown: HistoryFinding) -> String? {
+        let finding = shown.finding
+        switch finding.kind {
+        case .diskAlmostFull:
+            return finding.bytes.map {
+                String(localized: "\(Format.file($0)) free", comment: "Under a past disk problem: the free space then.")
+            }
+        case .thermalThrottling:
+            return nil
+        case .idleSessions, .parallelNextBuilds:
+            // The title already counts them.
+            return finding.bytes.map(Format.memory)
+        default:
+            let use = finding.kind == .cpuOverloaded ? finding.cpuPercent.map(Format.cpu) : finding.bytes.map(Format.memory)
+            return Format.join(
+                cause(titles: shown.groups.map(title), kinds: shown.groups.map(\.kind), count: shown.groupCount), use)
+        }
     }
 
     /// The finding's short note on the rows of the groups it names.
@@ -121,12 +146,19 @@ enum Wording {
 
     // MARK: - Groups
 
-    /// The group as the user knows it: "Next.js build · shop", "Brave Browser", "Spotlight".
+    /// The group as the user knows it: "Next.js build · shop", "Brave Browser", "Spotlight". A
+    /// Claude Code session goes by its own name when it has one, else by its project folder.
     static func title(_ group: ProcessGroup) -> String {
+        var label = group.label
+        if let title = group.title { label.name = title }
+        return title(label)
+    }
+
+    static func title(_ group: GroupLabel) -> String {
         let name = group.name
         switch group.kind {
         case .claudeSession:
-            return String(localized: "Claude session · \(name)", comment: "Group title. The session's project folder.")
+            return String(localized: "Claude session · \(name)", comment: "Group title. The session's name, or its project folder.")
         case .nextBuild:
             return String(localized: "Next.js build · \(name)", comment: "Group title. The project folder.")
         case .devServer:
@@ -158,7 +190,9 @@ enum Wording {
         let running = String(localized: "running for \(Format.duration(user.uptime))", comment: "How long a build has run.")
         var parts: [String?]
         switch group.kind {
-        case .claudeSession: parts = [processes(group.processCount), up]
+        case .claudeSession:
+            // The folder, when the title is the session's own name.
+            parts = [group.title == nil ? nil : group.name, processes(group.processCount), up]
         case .nextBuild: parts = [running]
         case .devServer: parts = [ports(group.listeningPorts), up]
         case .jvmBuild: parts = [group.jvmTool == .gradle ? up : running]
@@ -167,8 +201,8 @@ enum Wording {
         case .other: parts = [group.processCount > 1 ? processes(group.processCount) : nil, up]
         }
         if let session = user.owningSession {
-            parts.append(String(localized: "session \(session.name)",
-                                comment: "Which Claude Code session started a build or server. The session's project folder."))
+            parts.append(String(localized: "session \(session.title ?? session.name)",
+                                comment: "Which Claude Code session started a build or server. The session's name, or its project folder."))
         } else if group.isLaunchedByClaude && group.kind != .claudeSession {
             parts.append(String(localized: "started by Claude", comment: "A build, server or command the Claude app started."))
         }

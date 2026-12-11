@@ -224,6 +224,7 @@ public enum Classifier {
         switch key {
         case .anchored:
             if let folder = root.workingDirectory.flatMap(folderName) { group.name = folder }
+            if kind == .claudeSession { group.title = root.sessionTitle }
             let memberAnchors = members.compactMap { anchors[$0.pid] }
             group.jvmTool = memberAnchors.compactMap { anchor -> JVMTool? in
                 if case .jvm(let tool) = anchor { tool } else { nil }
@@ -258,12 +259,16 @@ public enum Classifier {
 }
 
 extension Sampler.Options {
-    /// Reads what ``Classifier`` uses: the command lines and listening ports of the user's own
-    /// candidate processes. Other users' processes are unreadable anyway.
+    /// Reads what ``Classifier`` uses: the command lines, listening ports and session names of the
+    /// user's own candidate processes. Other users' processes are unreadable anyway.
     public static func classifying(userID: UInt32 = getuid()) -> Sampler.Options {
         Sampler.Options(
             readsCommandLine: { $0.userID == userID && Classifier.needsCommandLine($0) },
-            readsListeningPorts: { $0.userID == userID && Classifier.needsListeningPorts($0) }
+            readsListeningPorts: { $0.userID == userID && Classifier.needsListeningPorts($0) },
+            sessionTitle: { process in
+                guard process.userID == userID, ClaudeCodeRule.isSession(process) else { return nil }
+                return ClaudeSessionCollector().title(pid: process.pid, startTime: process.startTime)
+            }
         )
     }
 }
