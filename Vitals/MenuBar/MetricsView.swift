@@ -33,6 +33,10 @@ struct MetricsView: View {
                 }
             }
             .monospacedDigit()
+            // Long values shrink a little rather than wrap, so a row keeps its height.
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .gridColumnAlignment(.leading)
         }
     }
