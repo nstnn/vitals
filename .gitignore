@@ -1,9 +1,10 @@
-# Documents stay local; only README.md and AGENTS.md are public.
+# Documents stay local; only README.md, AGENTS.md and the agent skills are public.
 /plan/
 /docs/
 *.md
 !/README.md
 !/AGENTS.md
+!/.agents/skills/**/*.md
 
 # macOS
 .DS_Store
