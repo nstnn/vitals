@@ -73,7 +73,8 @@ public struct ProcessSample: Codable, Sendable, Hashable, Identifiable {
     /// The executable's file name, or the kernel's short name when the path is unknown.
     public var name: String {
         guard let executablePath, !executablePath.isEmpty else { return command }
-        return (executablePath as NSString).lastPathComponent
+        guard let slash = executablePath.utf8.lastIndex(of: UInt8(ascii: "/")) else { return executablePath }
+        return String(executablePath[executablePath.utf8.index(after: slash)...])
     }
 
     /// The best available memory figure: the footprint, else the resident size as a lower bound.
@@ -82,7 +83,22 @@ public struct ProcessSample: Codable, Sendable, Hashable, Identifiable {
     /// The outermost `.app` bundle containing the executable, such as
     /// `/Applications/Brave Browser.app` for one of its helpers.
     public var appBundlePath: String? {
-        guard let executablePath, let range = executablePath.range(of: ".app/") else { return nil }
-        return String(executablePath[..<range.lowerBound]) + ".app"
+        guard let executablePath, let start = executablePath.firstIndex(ofASCII: ".app/") else { return nil }
+        return String(executablePath[..<start]) + ".app"
+    }
+}
+
+extension String {
+    /// Where `text`, which must be ASCII, first occurs. Compares bytes: `range(of:)` and
+    /// `contains(_:)` compare Unicode characters, and over every path of every scan that took about
+    /// half of the classifier's time.
+    func firstIndex(ofASCII text: StaticString) -> String.Index? {
+        var path = self
+        let offset = path.withUTF8 { bytes -> Int? in
+            guard let base = bytes.baseAddress,
+                  let found = memmem(base, bytes.count, text.utf8Start, text.utf8CodeUnitCount) else { return nil }
+            return UnsafeRawPointer(found) - UnsafeRawPointer(base)
+        }
+        return offset.map { utf8.index(utf8.startIndex, offsetBy: $0) }
     }
 }

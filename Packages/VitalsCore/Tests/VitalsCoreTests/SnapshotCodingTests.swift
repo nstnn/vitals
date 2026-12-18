@@ -108,6 +108,18 @@ import VitalsCore
         #expect(tool.appBundlePath == nil)
     }
 
+    /// The byte search must split paths as Foundation does, whatever characters they hold.
+    @Test(arguments: [
+        "/Applications/Café ☕️.app/Contents/MacOS/Café", "/Users/me/Cafe\u{301}.app/Contents/MacOS/cafe\u{301}",
+        "/Applications/日本.app/Contents/Helpers/日本 Helper.app/Contents/MacOS/x", "/opt/my.app", "/opt/a.apple/tool", "tool",
+    ])
+    func pathPartsMatchFoundation(path: String) {
+        let process = ProcessSample(
+            pid: 6, parentPID: 1, userID: 501, command: "x", executablePath: path, startTime: Date(timeIntervalSince1970: 0))
+        #expect(process.name == (path as NSString).lastPathComponent)
+        #expect(process.appBundlePath == path.range(of: ".app/").map { path[..<$0.lowerBound] + ".app" })
+    }
+
     @Test func memoryFallsBackToResidentSize() {
         var process = ProcessSample(pid: 5, parentPID: 1, userID: 88, command: "WindowServer",
                                     startTime: Date(timeIntervalSince1970: 0), residentBytes: 200)

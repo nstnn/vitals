@@ -82,6 +82,8 @@ struct HistoryView: View {
     @State private var range = HistoryRange.day
     @State private var data: HistoryData?
     @State private var pointedDate: Date?
+    /// Off while the window is closed, when its charts need not grow.
+    @State private var isOpen = true
 
     var body: some View {
         ScrollView {
@@ -119,7 +121,9 @@ struct HistoryView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .task(id: range) { await load() }
-        .onChange(of: monitor.latestHistoryPoint) { _, point in
+        .onAppear { isOpen = true }
+        .onDisappear { isOpen = false }
+        .onChange(of: isOpen ? monitor.latestHistoryPoint : nil) { _, point in
             guard let point, let data, data.range == range, point.date > data.minutes.last?.date ?? .distantPast else { return }
             self.data = HistoryData(range: range, minutes: data.minutes + [point])
         }

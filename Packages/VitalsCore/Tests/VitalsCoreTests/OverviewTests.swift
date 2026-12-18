@@ -1,4 +1,6 @@
 import Foundation
+import Observation
+import Synchronization
 import Testing
 @testable import VitalsCore
 
@@ -120,7 +122,32 @@ import Testing
         #expect(monitor.snapshot == snapshots.last)
         #expect(monitor.diagnosis.findings.map(\.kind) == [.memoryExhausted, .cpuOverloaded, .parallelNextBuilds])
         #expect(monitor.overview?.level == .critical)
+        #expect(monitor.level == .critical)
+        #expect(monitor.shown?.snapshot == snapshots.last)
+        #expect(monitor.shown?.overview == monitor.overview)
         monitor.start()
         #expect(!monitor.isRunning, "a replay never samples")
+    }
+
+    /// The menu bar icon observes only the level, so a sample that keeps it must not redraw the icon.
+    @MainActor @Test func levelChangesOnlyWithTheVerdict() {
+        let monitor = Monitor()
+        #expect(monitor.level == nil)
+        #expect(monitor.shown == nil)
+        let changes = Mutex(0)
+        func publish(_ findings: [Finding]) {
+            let snapshot = Snapshot(date: .now, processes: [])
+            withObservationTracking { _ = monitor.level } onChange: { changes.withLock { $0 += 1 } }
+            monitor.publish(snapshot, Classifier.classify(snapshot), Diagnosis(date: snapshot.date, findings: findings))
+        }
+        publish([])
+        #expect(monitor.level == .ok)
+        #expect(changes.withLock { $0 } == 1)
+        publish([])
+        publish([])
+        #expect(changes.withLock { $0 } == 1)
+        publish([Finding(kind: .diskAlmostFull, level: .warning)])
+        #expect(monitor.level == .warning)
+        #expect(changes.withLock { $0 } > 1)
     }
 }

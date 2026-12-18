@@ -32,8 +32,12 @@ func children(_ element: AXUIElement) -> [AXUIElement] {
     (attr(element, kAXChildrenAttribute) as? [AXUIElement]) ?? []
 }
 
+/// What names an element. A button without any name goes by its subrole, such as a window's `AXCloseButton`.
 func labels(_ element: AXUIElement) -> [String] {
-    [kAXTitleAttribute, kAXValueAttribute, kAXDescriptionAttribute, kAXIdentifierAttribute].compactMap { text(element, $0) }
+    let names = [kAXTitleAttribute, kAXValueAttribute, kAXDescriptionAttribute, kAXIdentifierAttribute]
+        .compactMap { text(element, $0) }
+    guard names.isEmpty, text(element, kAXRoleAttribute) == kAXButtonRole else { return names }
+    return [text(element, kAXSubroleAttribute)].compactMap { $0 }
 }
 
 func actions(_ element: AXUIElement) -> [String] {

@@ -36,7 +36,7 @@ enum ClaudeCodeRule {
 
     private static func isClaudeCode(_ process: ProcessSample) -> Bool {
         if process.name == "claude" { return true }
-        if let path = process.executablePath, path.contains("/.local/share/claude/versions/") { return true }
+        if let path = process.executablePath, path.firstIndex(ofASCII: "/.local/share/claude/versions/") != nil { return true }
         if ["node", "bun"].contains(process.name), let script = process.arguments?.dropFirst().first {
             return script.contains("/@anthropic-ai/claude-code/")
         }

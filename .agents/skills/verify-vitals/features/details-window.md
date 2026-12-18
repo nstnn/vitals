@@ -12,6 +12,7 @@ The Vitals Details window answers two questions. History shows how the Mac did o
 - `history-empty`: `No history yet` and `Vitals adds a point every minute while it runs and keeps them for 7 days on this Mac.`
 - `now-list`: every group under `LARGEST FIRST`, then `Show <n> small groups`.
 - `now-search`: the toolbar search field (`Name, folder or PID`) filters the list.
+- `details-reopen`: the window does not update while closed, and shows current data as soon as it opens again.
 - `now-actions`: a row's `Stop <title>` or `Quit <title>` asks and acts as in the popover (see [Resource rows](./resource-rows.md)).
 
 ## How to get to it (user POV)
@@ -33,6 +34,7 @@ Preconditions:
 - **Row action.** Run `$V press <pid> "Stop Maven tests · api"`. `tree` shows the row's processes (`java` `5103`, `5102`), `Stop Maven tests · api?`, `Asks 2 processes to exit. …`, `Cancel` and `Stop`. Pressing `Stop` in replay ends in `Actions are off while Vitals shows a recording`.
 - **History with data.** Run `$V launch --replay healthy --real-history --details history`. `tree` shows the charts (`Memory used`, `CPU in use`, `Swap used`, `Status`) and `AXHeading: PROBLEMS`.
 - **Change the range.** Run `$V press <pid> "Last 24 Hours" "Last 7 Days"`. `tree` then shows `AXPopUpButton: Last 7 Days | Range`.
+- **Close and reopen.** In a live copy with the window on History and `Last Hour`, close the popover with `$V toggle <pid>` and the window with its close button, `$V press <pid> AXCloseButton`. `$V windows <pid>` prints nothing. Wait two minutes, then run `$V click <pid> popover 243 -22` and `$V tree <pid>`. The readout shows the last full minute, and a capture shows lines without a gap for the closed time. On Right Now, a process started while the window was closed is in the list at once.
 - **Proof.** Keep the `tree` output (`$V note <pid> right-now "$($V tree <pid>)"`) and a capture of each tab.
 
 ## Gotchas

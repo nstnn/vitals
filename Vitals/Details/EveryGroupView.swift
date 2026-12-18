@@ -4,6 +4,9 @@ import VitalsCore
 /// Every running group, with the popover's rows and actions. Small groups hide until asked for.
 struct EveryGroupView: View {
     let monitor: Monitor
+    /// Off while the window is closed. The list then keeps `lastShown` instead of following the monitor.
+    @State private var isOpen = true
+    @State private var lastShown: Monitor.Shown?
     @State private var search = ""
     @State private var showsSmall = false
     @State private var expanded: Set<String> = []
@@ -50,15 +53,20 @@ struct EveryGroupView: View {
         }
         .searchable(text: $search, prompt: Text("Name, folder or PID", comment: "Search field over the list of groups."))
         .onAppear {
+            isOpen = true
             monitor.viewers.insert(.window)
             monitor.refresh()
         }
-        .onDisappear { monitor.viewers.remove(.window) }
+        .onDisappear {
+            lastShown = monitor.shown
+            isOpen = false
+            monitor.viewers.remove(.window)
+        }
     }
 
     private var everyUser: [ResourceUser] {
-        guard let snapshot = monitor.snapshot, let classification = monitor.classification else { return [] }
-        return Overview.everyUser(snapshot: snapshot, classification: classification, diagnosis: monitor.diagnosis)
+        guard let shown = isOpen ? monitor.shown : lastShown else { return [] }
+        return Overview.everyUser(snapshot: shown.snapshot, classification: shown.classification, diagnosis: shown.diagnosis)
     }
 
     private func isSmall(_ user: ResourceUser) -> Bool {

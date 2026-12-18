@@ -7,6 +7,9 @@ import VitalsCore
 struct PopoverView: View {
     let monitor: Monitor
     let loginItem: LoginItem
+    /// Off while the popover is closed. It then keeps `lastShown` instead of following the monitor.
+    @State private var isOpen = true
+    @State private var lastShown: Monitor.Shown?
     @State private var expanded: Set<String> = []
     /// The Stop or Quit the user is asked to confirm.
     @State private var pending: PendingAction?
@@ -16,8 +19,9 @@ struct PopoverView: View {
     private let maxScrollHeight: CGFloat = 600
 
     var body: some View {
+        let shown = isOpen ? monitor.shown : lastShown
         VStack(alignment: .leading, spacing: 0) {
-            if let overview = monitor.overview, let snapshot = monitor.snapshot {
+            if let overview = shown?.overview, let snapshot = shown?.snapshot {
                 VerdictView(overview: overview)
                     .padding(16)
                 Divider()
@@ -61,12 +65,13 @@ struct PopoverView: View {
                 .padding(16)
             }
             Divider()
-            FooterView(monitor: monitor, loginItem: loginItem)
+            FooterView(monitor: monitor, loginItem: loginItem, date: shown?.snapshot.date, isOpen: isOpen)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
         }
         .frame(width: 380)
         .onAppear {
+            isOpen = true
             monitor.viewers.insert(.popover)
             monitor.refresh()
             loginItem.refresh()
@@ -85,6 +90,8 @@ struct PopoverView: View {
             #endif
         }
         .onDisappear {
+            lastShown = monitor.shown
+            isOpen = false
             monitor.viewers.remove(.popover)
             // A question or outcome from an earlier look would be out of date next time.
             pending = nil
@@ -147,11 +154,13 @@ struct WarningsView: View {
 struct FooterView: View {
     let monitor: Monitor
     let loginItem: LoginItem
+    let date: Date?
+    let isOpen: Bool
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         HStack {
-            if let date = monitor.snapshot?.date {
+            if let date, isOpen {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     Text(verbatim: Self.updated(date, now: context.date))
                         .font(.caption)

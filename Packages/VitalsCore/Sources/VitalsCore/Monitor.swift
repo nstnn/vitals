@@ -15,6 +15,9 @@ public final class Monitor {
     public private(set) var classification: Classification?
     /// The steadied diagnosis: what the icon and verdict show.
     public private(set) var diagnosis = Diagnosis(date: .distantPast, findings: [])
+    /// The shown diagnosis's level; `nil` until the first sample. Set only when it changes, so the
+    /// menu bar icon is not redrawn on every sample.
+    public private(set) var level: Level?
     /// What the popover shows; `nil` until the first sample.
     public private(set) var overview: Overview?
     /// Stop and Quit actions the user confirmed, and how they went.
@@ -171,12 +174,29 @@ public final class Monitor {
         diagnosisLog.append(diagnosis, classification: classification, snapshot: snapshot)
     }
 
-    private func publish(_ snapshot: Snapshot, _ classification: Classification, _ diagnosis: Diagnosis) {
+    func publish(_ snapshot: Snapshot, _ classification: Classification, _ diagnosis: Diagnosis) {
         self.snapshot = snapshot
         self.classification = classification
         self.diagnosis = diagnosis
+        if level != diagnosis.level { level = diagnosis.level }
         overview = Overview(snapshot: snapshot, classification: classification, diagnosis: diagnosis)
         actions.keepOnly(Set(classification.groups.map(\.id)))
+    }
+
+    /// What a view shows, read together. SwiftUI keeps the views of a closed popover or window and
+    /// updates them on every sample, so a view holds on to one of these while it is closed and
+    /// reads the monitor only while it is open.
+    public struct Shown {
+        public let snapshot: Snapshot
+        public let classification: Classification
+        public let diagnosis: Diagnosis
+        public let overview: Overview
+    }
+
+    /// `nil` until the first sample.
+    public var shown: Shown? {
+        guard let snapshot, let classification, let overview else { return nil }
+        return Shown(snapshot: snapshot, classification: classification, diagnosis: diagnosis, overview: overview)
     }
 
     private func observeSystemEvents() {

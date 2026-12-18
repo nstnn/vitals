@@ -10,6 +10,7 @@ The menu bar icon shows the Mac's level as a coloured dot. Clicking it opens the
 - `verdict-metrics`: Memory (pressure, swap), CPU (load), Disk (available of total), and Thermal or Battery.
 - `verdict-warnings`: every finding after the first, under `OTHER ISSUES`.
 - `verdict-footer`: `Updated just now` or `Updated <time> ago`, `Details`, ⚙, `Quit`.
+- `verdict-reopen`: the popover does not update while closed, and shows current data as soon as it opens again.
 - `verdict-alert`: a notification with the red finding's title and detail when the level turns critical.
 
 ## How to get to it (user POV)
@@ -30,6 +31,7 @@ Preconditions:
 - **All good.** Run `$V launch --replay healthy` and `$V capture <pid> popover all-good`. The capture shows `All good` and `Nothing is slowing your Mac down`, with no `OTHER ISSUES` section.
 - **Red level.** Run `$V launch --replay parallel-next-builds` and capture it. The title is `Out of memory, swapping` and `OTHER ISSUES` lists `CPU overloaded` and `3 Next.js builds running in parallel`. `status` prints `Vitals: Mac is slow`.
 - **Close from the icon.** Run `$V toggle <pid>`, then `$V windows <pid>`. No `popover` line remains.
+- **Reopen.** In a live copy, close the popover, wait a minute, then run `$V open-popover <pid>` and capture it. The footer reads `Updated just now` and the metrics match the Mac now.
 - **Proof.** For each state, keep the capture, the `status` line (`$V note <pid> status "$($V status <pid>)"`) and the fixture name from `launch.txt`.
 
 ## Gotchas

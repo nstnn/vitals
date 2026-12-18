@@ -24,7 +24,7 @@ struct VitalsApp: App {
         MenuBarExtra {
             PopoverView(monitor: monitor, loginItem: loginItem)
         } label: {
-            StatusIcon(level: monitor.overview?.level)
+            StatusIcon(level: monitor.level)
                 #if DEBUG
                 .modifier(OpenDetailsIfRequested())
                 #endif
